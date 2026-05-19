@@ -1,0 +1,53 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: lab16-backend
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/lab16_mbti?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
+    username: root
+    password: ${LAB16_DB_PASSWORD:}
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+  mail:
+    host: smtp.qq.com
+    port: 587
+    username: 3248856990@qq.com
+    password: ${LAB16_MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          ssl:
+            enable: true
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto
+
+lab16:
+  jwt:
+    secret: ${LAB16_JWT_SECRET:dev-only-jwt-secret-change-me}
+    expire-seconds: 604800
+  oss:
+    endpoint: oss-cn-hangzhou.aliyuncs.com
+    bucket: syk-001
+    access-key-id: ${ALIBABA_CLOUD_ACCESS_KEY_ID:}
+    access-key-secret: ${ALIBABA_CLOUD_ACCESS_KEY_SECRET:}
+    public-base-url: https://syk001.oss-cn-hangzhou.aliyuncs.com
+  minimax:
+    api-key: ${MINIMAX_API_KEY:}
+    group-id: your-minimax-group-id
+    model: MiniMax-M2.7
+    endpoint: https://api.minimax.io/v1/chat/completions
+    temperature: 0.7
+    max-tokens: 1024
+
