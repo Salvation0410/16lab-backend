@@ -2,6 +2,7 @@ package com.lab16.module.auth.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.lab16.common.exception.BusinessException;
+import com.lab16.module.auth.dto.AccountRegisterDTO;
 import com.lab16.module.auth.dto.EmailCodeLoginDTO;
 import com.lab16.module.auth.dto.EmailRegisterDTO;
 import com.lab16.module.auth.dto.PasswordLoginDTO;
@@ -112,18 +113,34 @@ public class AuthServiceImpl implements AuthService {
     }
 
     /**
+     * 通过账号密码完成注册。
+     */
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public void registerByAccount(AccountRegisterDTO dto) {
+        assertUsernameAvailable(dto.getUsername());
+
+        User user = new User();
+        user.setUsername(dto.getUsername());
+        user.setEmail(null);
+        user.setPasswordHash(passwordEncoder.encode(dto.getPassword()));
+        user.setRole("USER");
+        user.setStatus("NORMAL");
+        userMapper.insert(user);
+
+        createDefaultProfile(user.getId(), dto.getUsername());
+    }
+
+    /**
      * 通过邮箱完成注册。
      */
     @Override
     @Transactional(rollbackFor = Exception.class)
     public void registerByEmail(EmailRegisterDTO dto) {
         assertEmailCode("register", dto.getEmail(), dto.getCode());
-        if (userMapper.selectCount(new LambdaQueryWrapper<User>().eq(User::getUsername, dto.getUsername())) > 0) {
-            throw new BusinessException(409, "用户名已存在");
-        }
-        if (userMapper.selectCount(new LambdaQueryWrapper<User>().eq(User::getEmail, dto.getEmail())) > 0) {
-            throw new BusinessException(409, "邮箱已注册");
-        }
+        assertUsernameAvailable(dto.getUsername());
+        assertEmailAvailable(dto.getEmail());
+
         User user = new User();
         user.setUsername(dto.getUsername());
         user.setEmail(dto.getEmail());
@@ -132,17 +149,7 @@ public class AuthServiceImpl implements AuthService {
         user.setStatus("NORMAL");
         userMapper.insert(user);
 
-        UserProfile profile = new UserProfile();
-        profile.setUserId(user.getId());
-        profile.setNickname(dto.getUsername());
-        profile.setMbtiVisible(1);
-        profile.setMbtiHistoryVisible(1);
-        profile.setLikeCount(0);
-        profile.setPostCount(0);
-        profile.setFavoriteCount(0);
-        profile.setFollowingCount(0);
-        profile.setFollowerCount(0);
-        userProfileMapper.insert(profile);
+        createDefaultProfile(user.getId(), dto.getUsername());
     }
 
     /**
@@ -155,10 +162,7 @@ public class AuthServiceImpl implements AuthService {
             throw new BusinessException("图片验证码错误或已过期");
         }
         redisTemplate.delete(CAPTCHA_PREFIX + dto.getCaptchaUuid());
-        User user = userMapper.selectOne(new LambdaQueryWrapper<User>()
-                .eq(User::getUsername, dto.getAccount())
-                .or()
-                .eq(User::getEmail, dto.getAccount()));
+        User user = findByAccount(dto.getAccount());
         if (user == null || !passwordEncoder.matches(dto.getPassword(), user.getPasswordHash())) {
             throw new BusinessException("账号或密码错误");
         }
@@ -181,17 +185,7 @@ public class AuthServiceImpl implements AuthService {
             user.setStatus("NORMAL");
             userMapper.insert(user);
 
-            UserProfile profile = new UserProfile();
-            profile.setUserId(user.getId());
-            profile.setNickname(user.getUsername());
-            profile.setMbtiVisible(1);
-            profile.setMbtiHistoryVisible(1);
-            profile.setLikeCount(0);
-            profile.setPostCount(0);
-            profile.setFavoriteCount(0);
-            profile.setFollowingCount(0);
-            profile.setFollowerCount(0);
-            userProfileMapper.insert(profile);
+            createDefaultProfile(user.getId(), user.getUsername());
         }
         return buildLogin(user);
     }
@@ -233,6 +227,52 @@ public class AuthServiceImpl implements AuthService {
         UserProfile profile = userProfileMapper.selectOne(new LambdaQueryWrapper<UserProfile>().eq(UserProfile::getUserId, user.getId()));
         String token = jwtTokenProvider.createToken(user.getId(), user.getUsername(), user.getRole());
         return new LoginVO(token, user.getId(), user.getUsername(), profile == null ? user.getUsername() : profile.getNickname(), user.getRole(), !StringUtils.hasText(user.getPasswordHash()));
+    }
+
+    /**
+     * 按用户名优先，其次邮箱查询账号。
+     */
+    private User findByAccount(String account) {
+        User user = userMapper.selectOne(new LambdaQueryWrapper<User>().eq(User::getUsername, account));
+        if (user != null) {
+            return user;
+        }
+        return userMapper.selectOne(new LambdaQueryWrapper<User>().eq(User::getEmail, account));
+    }
+
+    /**
+     * 校验用户名是否可用。
+     */
+    private void assertUsernameAvailable(String username) {
+        if (userMapper.selectCount(new LambdaQueryWrapper<User>().eq(User::getUsername, username)) > 0) {
+            throw new BusinessException(409, "用户名已存在");
+        }
+    }
+
+    /**
+     * 校验邮箱是否可用。
+     */
+    private void assertEmailAvailable(String email) {
+        if (userMapper.selectCount(new LambdaQueryWrapper<User>().eq(User::getEmail, email)) > 0) {
+            throw new BusinessException(409, "邮箱已注册");
+        }
+    }
+
+    /**
+     * 创建默认用户资料。
+     */
+    private void createDefaultProfile(Long userId, String nickname) {
+        UserProfile profile = new UserProfile();
+        profile.setUserId(userId);
+        profile.setNickname(nickname);
+        profile.setMbtiVisible(1);
+        profile.setMbtiHistoryVisible(1);
+        profile.setLikeCount(0);
+        profile.setPostCount(0);
+        profile.setFavoriteCount(0);
+        profile.setFollowingCount(0);
+        profile.setFollowerCount(0);
+        userProfileMapper.insert(profile);
     }
 
     /**

@@ -1,5 +1,6 @@
 package com.lab16.module.auth.service;
 
+import com.lab16.module.auth.dto.AccountRegisterDTO;
 import com.lab16.module.auth.dto.EmailCodeLoginDTO;
 import com.lab16.module.auth.dto.EmailRegisterDTO;
 import com.lab16.module.auth.dto.PasswordLoginDTO;
@@ -16,6 +17,8 @@ public interface AuthService {
     CaptchaVO captcha();
 
     void sendEmailCode(SendEmailCodeDTO dto);
+
+    void registerByAccount(AccountRegisterDTO dto);
 
     void registerByEmail(EmailRegisterDTO dto);
 

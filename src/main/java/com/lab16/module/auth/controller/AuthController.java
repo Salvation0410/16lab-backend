@@ -1,6 +1,7 @@
 package com.lab16.module.auth.controller;
 
 import com.lab16.common.result.Result;
+import com.lab16.module.auth.dto.AccountRegisterDTO;
 import com.lab16.module.auth.dto.EmailCodeLoginDTO;
 import com.lab16.module.auth.dto.EmailRegisterDTO;
 import com.lab16.module.auth.dto.PasswordLoginDTO;
@@ -44,6 +45,15 @@ public class AuthController {
     @PostMapping("/email-code")
     public Result<Void> sendEmailCode(@Valid @RequestBody SendEmailCodeDTO dto) {
         authService.sendEmailCode(dto);
+        return Result.success();
+    }
+
+    /**
+     * 通过账号密码完成注册。
+     */
+    @PostMapping("/register/account")
+    public Result<Void> registerByAccount(@Valid @RequestBody AccountRegisterDTO dto) {
+        authService.registerByAccount(dto);
         return Result.success();
     }
 

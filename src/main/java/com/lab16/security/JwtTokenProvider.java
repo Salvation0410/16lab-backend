@@ -16,13 +16,21 @@ import org.springframework.stereotype.Component;
 @Component
 public class JwtTokenProvider {
 
+    private static final int MIN_HS256_KEY_BYTES = 32;
+
     private final SecretKey key;
     private final long expireSeconds;
 
     public JwtTokenProvider(
             @Value("${lab16.jwt.secret}") String secret,
             @Value("${lab16.jwt.expire-seconds}") long expireSeconds) {
-        this.key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
+        byte[] secretBytes = secret.getBytes(StandardCharsets.UTF_8);
+        if (secretBytes.length < MIN_HS256_KEY_BYTES) {
+            throw new IllegalStateException(
+                    "JWT secret must be at least 32 bytes for HS256. "
+                            + "Please update lab16.jwt.secret or LAB16_JWT_SECRET.");
+        }
+        this.key = Keys.hmacShaKeyFor(secretBytes);
         this.expireSeconds = expireSeconds;
     }
 
