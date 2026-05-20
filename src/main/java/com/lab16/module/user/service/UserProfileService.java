@@ -9,7 +9,7 @@ import com.lab16.module.user.vo.UserHomeVO;
 import java.util.List;
 
 /**
- * Service contract for user profile operations.
+ * 定义用户资料相关业务能力的服务接口。
  */
 public interface UserProfileService {
 

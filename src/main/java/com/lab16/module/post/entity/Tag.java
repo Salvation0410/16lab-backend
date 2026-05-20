@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 import lombok.Data;
 
 /**
- * Persistence entity for tag data.
+ * 标签对应的持久化实体。
  */
 @Data
 @TableName("tag")

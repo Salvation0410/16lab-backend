@@ -5,7 +5,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 /**
- * View object for login responses.
+ * 登录响应视图对象。
  */
 @Data
 @NoArgsConstructor

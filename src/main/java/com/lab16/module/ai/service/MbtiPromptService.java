@@ -1,7 +1,7 @@
 package com.lab16.module.ai.service;
 
 /**
- * Service contract for mbti prompt operations.
+ * 定义MBTI 提示词相关业务能力的服务接口。
  */
 public interface MbtiPromptService {
 

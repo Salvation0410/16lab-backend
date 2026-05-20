@@ -5,7 +5,7 @@ import com.lab16.module.post.entity.PostTag;
 import org.apache.ibatis.annotations.Mapper;
 
 /**
- * MyBatis mapper for post tag persistence operations.
+ * 负责帖子标签数据访问的 Mapper 接口。
  */
 @Mapper
 public interface PostTagMapper extends BaseMapper<PostTag> {

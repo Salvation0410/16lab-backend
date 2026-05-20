@@ -1,7 +1,7 @@
 package com.lab16.common.enums;
 
 /**
- * Enumeration describing audit status enum options.
+ * 审核状态 Enum枚举定义。
  */
 public enum AuditStatusEnum {
     PENDING,

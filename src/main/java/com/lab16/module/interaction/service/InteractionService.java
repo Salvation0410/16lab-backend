@@ -3,7 +3,7 @@ package com.lab16.module.interaction.service;
 import com.lab16.module.interaction.vo.ToggleResultVO;
 
 /**
- * Service contract for interaction operations.
+ * 定义互动相关业务能力的服务接口。
  */
 public interface InteractionService {
 

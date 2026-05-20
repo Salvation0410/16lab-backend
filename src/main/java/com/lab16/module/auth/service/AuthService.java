@@ -9,7 +9,7 @@ import com.lab16.module.auth.vo.CaptchaVO;
 import com.lab16.module.auth.vo.LoginVO;
 
 /**
- * Service contract for auth operations.
+ * 定义认证相关业务能力的服务接口。
  */
 public interface AuthService {
 

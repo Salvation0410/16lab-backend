@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 import lombok.Data;
 
 /**
- * Persistence entity for post version tag data.
+ * 帖子版本标签对应的持久化实体。
  */
 @Data
 @TableName("post_version_tag")

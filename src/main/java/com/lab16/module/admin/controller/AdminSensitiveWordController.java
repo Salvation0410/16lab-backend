@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * REST controller for admin sensitive word operations.
+ * 处理后台敏感词相关请求的控制器。
  */
 @RestController
 @RequestMapping("/api/admin/sensitive-words")
@@ -43,7 +43,7 @@ public class AdminSensitiveWordController {
     }
 
     /**
-     * Creates the requested resource for the API request.
+     * 创建后台敏感词。
      */
     @PostMapping
     public Result<SensitiveWord> create(@RequestBody SensitiveWord word) {
@@ -58,7 +58,7 @@ public class AdminSensitiveWordController {
     }
 
     /**
-     * Updates the requested resource for the API request.
+     * 更新。
      */
     @PutMapping("/{id}")
     public Result<SensitiveWord> update(@PathVariable Long id, @RequestBody SensitiveWord word) {
@@ -69,7 +69,7 @@ public class AdminSensitiveWordController {
     }
 
     /**
-     * Deletes the requested resource for the API request.
+     * 删除后台敏感词。
      */
     @DeleteMapping("/{id}")
     public Result<Void> delete(@PathVariable Long id) {
@@ -79,7 +79,7 @@ public class AdminSensitiveWordController {
     }
 
     /**
-     * Returns word and fails when it is unavailable.
+     * 获取词，不存在时抛出异常。
      */
     private SensitiveWord requireWord(Long id) {
         SensitiveWord word = sensitiveWordMapper.selectById(id);

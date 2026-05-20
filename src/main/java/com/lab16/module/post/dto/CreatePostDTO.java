@@ -7,7 +7,7 @@ import java.util.List;
 import lombok.Data;
 
 /**
- * Data transfer object for create post requests.
+ * 创建帖子请求参数对象。
  */
 @Data
 public class CreatePostDTO {

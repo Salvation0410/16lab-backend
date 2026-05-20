@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 import lombok.Data;
 
 /**
- * Persistence entity for follow data.
+ * 关注对应的持久化实体。
  */
 @Data
 @TableName("follow")

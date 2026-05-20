@@ -28,7 +28,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Service implementation for post audit operations.
+ * 实现帖子审核相关业务逻辑的服务类。
  */
 @Service
 public class PostAuditServiceImpl implements PostAuditService {
@@ -65,7 +65,7 @@ public class PostAuditServiceImpl implements PostAuditService {
     }
 
     /**
-     * Handles the pending flow.
+     * 查询待审核列表。
      */
     @Override
     public PageResult<PostVersion> pending(Integer page, Integer size) {
@@ -76,7 +76,7 @@ public class PostAuditServiceImpl implements PostAuditService {
     }
 
     /**
-     * Handles the approve flow.
+     * 执行审核通过操作。
      */
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -119,7 +119,7 @@ public class PostAuditServiceImpl implements PostAuditService {
     }
 
     /**
-     * Handles the reject flow.
+     * 执行驳回操作。
      */
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -139,7 +139,7 @@ public class PostAuditServiceImpl implements PostAuditService {
     }
 
     /**
-     * Increments community post count.
+     * 更新社区帖子数量。
      */
     private void incrementCommunityPostCount(Long communityId) {
         Community community = communityMapper.selectById(communityId);
@@ -150,7 +150,7 @@ public class PostAuditServiceImpl implements PostAuditService {
     }
 
     /**
-     * Increments user post count.
+     * 更新用户发帖数量。
      */
     private void incrementUserPostCount(Long userId) {
         UserProfile profile = userProfileMapper.selectOne(new LambdaQueryWrapper<UserProfile>().eq(UserProfile::getUserId, userId));
@@ -161,7 +161,7 @@ public class PostAuditServiceImpl implements PostAuditService {
     }
 
     /**
-     * Handles the sync approved tags flow.
+     * 处理sync Approved Tags逻辑。
      */
     private void syncApprovedTags(Long postId, Long versionId) {
         postTagMapper.delete(new LambdaQueryWrapper<PostTag>().eq(PostTag::getPostId, postId));
@@ -180,7 +180,7 @@ public class PostAuditServiceImpl implements PostAuditService {
     }
 
     /**
-     * Returns a safe title value.
+     * 返回安全可展示的标题。
      */
     private String safeTitle(String title) {
         if (title == null || title.isBlank()) {
@@ -190,7 +190,7 @@ public class PostAuditServiceImpl implements PostAuditService {
     }
 
     /**
-     * Handles the empty reason flow.
+     * 处理empty 原因逻辑。
      */
     private String emptyReason(String reason) {
         if (reason == null || reason.isBlank()) {

@@ -5,7 +5,7 @@ import com.lab16.module.interaction.entity.Favorite;
 import org.apache.ibatis.annotations.Mapper;
 
 /**
- * MyBatis mapper for favorite persistence operations.
+ * 负责收藏数据访问的 Mapper 接口。
  */
 @Mapper
 public interface FavoriteMapper extends BaseMapper<Favorite> {

@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * REST controller for admin personality variant operations.
+ * 处理后台人格变体相关请求的控制器。
  */
 @RestController
 @RequestMapping("/api/admin/personality-variants")
@@ -44,7 +44,7 @@ public class AdminPersonalityVariantController {
     }
 
     /**
-     * Loads the detailed view of the requested resource.
+     * 查询后台人格变体详情。
      */
     @GetMapping("/{id}")
     public Result<PersonalityVariant> detail(@PathVariable Long id) {
@@ -52,7 +52,7 @@ public class AdminPersonalityVariantController {
     }
 
     /**
-     * Creates the requested resource for the API request.
+     * 创建后台人格变体。
      */
     @PostMapping
     public Result<PersonalityVariant> create(@RequestBody PersonalityVariant variant) {
@@ -66,7 +66,7 @@ public class AdminPersonalityVariantController {
     }
 
     /**
-     * Updates the requested resource for the API request.
+     * 更新。
      */
     @PutMapping("/{id}")
     public Result<PersonalityVariant> update(@PathVariable Long id, @RequestBody PersonalityVariant variant) {
@@ -77,7 +77,7 @@ public class AdminPersonalityVariantController {
     }
 
     /**
-     * Handles the disable flow for the API request.
+     * 禁用目标数据。
      */
     @DeleteMapping("/{id}")
     public Result<Void> disable(@PathVariable Long id) {
@@ -88,7 +88,7 @@ public class AdminPersonalityVariantController {
     }
 
     /**
-     * Returns variant and fails when it is unavailable.
+     * 获取变体，不存在时抛出异常。
      */
     private PersonalityVariant requireVariant(Long id) {
         PersonalityVariant variant = variantMapper.selectById(id);

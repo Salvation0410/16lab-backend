@@ -4,7 +4,7 @@ import java.util.List;
 import lombok.Data;
 
 /**
- * View object for mbti question responses.
+ * MBTI 题目响应视图对象。
  */
 @Data
 public class MbtiQuestionVO {

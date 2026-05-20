@@ -5,7 +5,7 @@ import java.util.List;
 import lombok.Data;
 
 /**
- * View object for admin post responses.
+ * 后台帖子响应视图对象。
  */
 @Data
 public class AdminPostVO {

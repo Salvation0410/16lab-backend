@@ -29,7 +29,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
 /**
- * Service implementation for user profile operations.
+ * 实现用户资料相关业务逻辑的服务类。
  */
 @Service
 public class UserProfileServiceImpl implements UserProfileService {
@@ -57,7 +57,7 @@ public class UserProfileServiceImpl implements UserProfileService {
     }
 
     /**
-     * Returns user home.
+     * 获取用户主页。
      */
     @Override
     public UserHomeVO getUserHome(Long targetUserId, Long currentUserId) {
@@ -86,7 +86,7 @@ public class UserProfileServiceImpl implements UserProfileService {
     }
 
     /**
-     * Updates profile.
+     * 更新用户资料。
      */
     @Override
     public void updateProfile(UpdateProfileDTO dto, Long userId) {
@@ -104,7 +104,7 @@ public class UserProfileServiceImpl implements UserProfileService {
     }
 
     /**
-     * Updates mbti.
+     * 更新用户 MBTI 信息。
      */
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -140,7 +140,7 @@ public class UserProfileServiceImpl implements UserProfileService {
     }
 
     /**
-     * Returns mbti history.
+     * 获取MBTI 历史。
      */
     @Override
     public List<MbtiHistoryVO> getMbtiHistory(Long targetUserId, Long currentUserId) {
@@ -166,7 +166,7 @@ public class UserProfileServiceImpl implements UserProfileService {
     }
 
     /**
-     * Returns user posts.
+     * 获取用户 Posts。
      */
     @Override
     public PageResult<PostCardVO> getUserPosts(Long targetUserId, Integer page, Integer size) {
@@ -178,7 +178,7 @@ public class UserProfileServiceImpl implements UserProfileService {
     }
 
     /**
-     * Returns user favorites.
+     * 获取用户 Favorites。
      */
     @Override
     public PageResult<PostCardVO> getUserFavorites(Long targetUserId, Long currentUserId, Integer page, Integer size) {
@@ -197,14 +197,14 @@ public class UserProfileServiceImpl implements UserProfileService {
     }
 
     /**
-     * Returns profile.
+     * 获取资料。
      */
     private UserProfile getProfile(Long userId) {
         return userProfileMapper.selectOne(new LambdaQueryWrapper<UserProfile>().eq(UserProfile::getUserId, userId));
     }
 
     /**
-     * Converts data to post card.
+     * 转换为帖子卡片对象。
      */
     private PostCardVO toPostCard(Post post) {
         PostCardVO vo = new PostCardVO();

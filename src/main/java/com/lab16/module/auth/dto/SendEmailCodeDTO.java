@@ -5,7 +5,7 @@ import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 
 /**
- * Data transfer object for send email code requests.
+ * Send 邮箱验证码请求参数对象。
  */
 @Data
 public class SendEmailCodeDTO {

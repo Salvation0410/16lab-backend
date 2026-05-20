@@ -5,7 +5,7 @@ import com.lab16.module.user.entity.UserProfile;
 import org.apache.ibatis.annotations.Mapper;
 
 /**
- * MyBatis mapper for user profile persistence operations.
+ * 负责用户资料数据访问的 Mapper 接口。
  */
 @Mapper
 public interface UserProfileMapper extends BaseMapper<UserProfile> {

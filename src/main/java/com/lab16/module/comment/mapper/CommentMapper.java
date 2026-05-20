@@ -5,7 +5,7 @@ import com.lab16.module.comment.entity.Comment;
 import org.apache.ibatis.annotations.Mapper;
 
 /**
- * MyBatis mapper for comment persistence operations.
+ * 负责评论数据访问的 Mapper 接口。
  */
 @Mapper
 public interface CommentMapper extends BaseMapper<Comment> {

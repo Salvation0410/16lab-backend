@@ -13,7 +13,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Service implementation for notification operations.
+ * 实现通知相关业务逻辑的服务类。
  */
 @Service
 public class NotificationServiceImpl implements NotificationService {
@@ -28,7 +28,7 @@ public class NotificationServiceImpl implements NotificationService {
     }
 
     /**
-     * Handles the list flow.
+     * 查询通知列表。
      */
     @Override
     public PageResult<NotificationVO> list(Long userId, Boolean unreadOnly, Integer page, Integer size) {
@@ -44,7 +44,7 @@ public class NotificationServiceImpl implements NotificationService {
     }
 
     /**
-     * Handles the unread count flow.
+     * 统计未读通知数量。
      */
     @Override
     public long unreadCount(Long userId) {
@@ -54,7 +54,7 @@ public class NotificationServiceImpl implements NotificationService {
     }
 
     /**
-     * Handles the mark read flow.
+     * 标记通知为已读。
      */
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -71,7 +71,7 @@ public class NotificationServiceImpl implements NotificationService {
     }
 
     /**
-     * Handles the mark all read flow.
+     * 标记全部通知为已读。
      */
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -86,7 +86,7 @@ public class NotificationServiceImpl implements NotificationService {
     }
 
     /**
-     * Creates the requested resource.
+     * 创建通知。
      */
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -106,7 +106,7 @@ public class NotificationServiceImpl implements NotificationService {
     }
 
     /**
-     * Converts data to vo.
+     * 转换为视图对象。
      */
     private NotificationVO toVO(Notification notification) {
         NotificationVO vo = new NotificationVO();
@@ -122,7 +122,7 @@ public class NotificationServiceImpl implements NotificationService {
     }
 
     /**
-     * Handles the truncate flow.
+     * 截断超长文本内容。
      */
     private String truncate(String value, int maxLength) {
         if (value == null || value.length() <= maxLength) {

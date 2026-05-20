@@ -25,7 +25,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Service implementation for mbti test operations.
+ * 实现MBTI 测试相关业务逻辑的服务类。
  */
 @Service
 public class MbtiTestServiceImpl implements MbtiTestService {
@@ -50,7 +50,7 @@ public class MbtiTestServiceImpl implements MbtiTestService {
     }
 
     /**
-     * Handles the questions flow.
+     * 查询 MBTI 题目列表。
      */
     @Override
     public List<MbtiQuestionVO> questions() {
@@ -82,7 +82,7 @@ public class MbtiTestServiceImpl implements MbtiTestService {
     }
 
     /**
-     * Handles the submit flow.
+     * 提交 MBTI 测试答案。
      */
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -143,7 +143,7 @@ public class MbtiTestServiceImpl implements MbtiTestService {
     }
 
     /**
-     * Handles the record flow.
+     * 查询记录详情。
      */
     @Override
     public MbtiResultVO record(Long id, Long currentUserId) {
@@ -158,7 +158,7 @@ public class MbtiTestServiceImpl implements MbtiTestService {
     }
 
     /**
-     * Persists to profile.
+     * 将结果保存到用户资料。
      */
     @Override
     public void saveToProfile(Long recordId, Long userId) {
@@ -181,7 +181,7 @@ public class MbtiTestServiceImpl implements MbtiTestService {
     }
 
     /**
-     * Converts data to result.
+     * 转换为结果对象。
      */
     private MbtiResultVO toResult(MbtiTestRecord record) {
         MbtiResultVO vo = new MbtiResultVO();
@@ -200,7 +200,7 @@ public class MbtiTestServiceImpl implements MbtiTestService {
     }
 
     /**
-     * Handles the percent flow.
+     * 处理percent逻辑。
      */
     private int percent(int value, int oppositeValue) {
         int total = value + oppositeValue;

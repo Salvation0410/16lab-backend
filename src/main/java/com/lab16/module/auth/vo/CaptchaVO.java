@@ -5,7 +5,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 /**
- * View object for captcha responses.
+ * 验证码响应视图对象。
  */
 @Data
 @NoArgsConstructor

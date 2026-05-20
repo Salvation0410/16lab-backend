@@ -5,7 +5,7 @@ import jakarta.validation.constraints.Size;
 import lombok.Data;
 
 /**
- * Data transfer object for set password requests.
+ * 设置密码请求参数对象。
  */
 @Data
 public class SetPasswordDTO {

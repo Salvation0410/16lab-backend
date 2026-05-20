@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * REST controller for admin community operations.
+ * 处理后台社区相关请求的控制器。
  */
 @RestController
 @RequestMapping("/api/admin/communities")
@@ -49,7 +49,7 @@ public class AdminCommunityController {
     }
 
     /**
-     * Loads the detailed view of the requested resource.
+     * 查询后台社区详情。
      */
     @GetMapping("/{id}")
     public Result<Community> detail(@PathVariable Long id) {
@@ -57,7 +57,7 @@ public class AdminCommunityController {
     }
 
     /**
-     * Creates the requested resource for the API request.
+     * 创建后台社区。
      */
     @PostMapping
     public Result<Community> create(@RequestBody Community community) {
@@ -74,7 +74,7 @@ public class AdminCommunityController {
     }
 
     /**
-     * Updates the requested resource for the API request.
+     * 更新。
      */
     @PutMapping("/{id}")
     public Result<Community> update(@PathVariable Long id, @RequestBody Community community) {
@@ -85,7 +85,7 @@ public class AdminCommunityController {
     }
 
     /**
-     * Handles the disable flow for the API request.
+     * 禁用目标数据。
      */
     @DeleteMapping("/{id}")
     public Result<Void> disable(@PathVariable Long id) {
@@ -96,7 +96,7 @@ public class AdminCommunityController {
     }
 
     /**
-     * Returns community and fails when it is unavailable.
+     * 获取社区，不存在时抛出异常。
      */
     private Community requireCommunity(Long id) {
         Community community = communityMapper.selectById(id);

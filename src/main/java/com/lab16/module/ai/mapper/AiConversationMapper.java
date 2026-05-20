@@ -5,7 +5,7 @@ import com.lab16.module.ai.entity.AiConversation;
 import org.apache.ibatis.annotations.Mapper;
 
 /**
- * MyBatis mapper for ai conversation persistence operations.
+ * 负责AI 会话数据访问的 Mapper 接口。
  */
 @Mapper
 public interface AiConversationMapper extends BaseMapper<AiConversation> {

@@ -4,7 +4,7 @@ import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 
 /**
- * Data transfer object for password login requests.
+ * 密码登录请求参数对象。
  */
 @Data
 public class PasswordLoginDTO {

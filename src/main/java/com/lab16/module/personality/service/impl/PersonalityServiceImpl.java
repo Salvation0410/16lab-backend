@@ -14,7 +14,7 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 
 /**
- * Service implementation for personality operations.
+ * 实现人格相关业务逻辑的服务类。
  */
 @Service
 public class PersonalityServiceImpl implements PersonalityService {
@@ -28,7 +28,7 @@ public class PersonalityServiceImpl implements PersonalityService {
     }
 
     /**
-     * Lists enabled.
+     * 查询Enabled列表。
      */
     @Override
     public List<PersonalityCardVO> listEnabled() {
@@ -41,7 +41,7 @@ public class PersonalityServiceImpl implements PersonalityService {
     }
 
     /**
-     * Returns by code.
+     * 根据编码获取结果。
      */
     @Override
     public PersonalityDetailVO getByCode(String code) {
@@ -58,7 +58,7 @@ public class PersonalityServiceImpl implements PersonalityService {
     }
 
     /**
-     * Lists variants.
+     * 查询Variants列表。
      */
     @Override
     public List<PersonalityVariantVO> listVariants(String code) {
@@ -73,7 +73,7 @@ public class PersonalityServiceImpl implements PersonalityService {
     }
 
     /**
-     * Returns variant.
+     * 获取变体。
      */
     @Override
     public PersonalityVariantVO getVariant(String code, String variant) {
@@ -89,7 +89,7 @@ public class PersonalityServiceImpl implements PersonalityService {
     }
 
     /**
-     * Handles the find type flow.
+     * 查找人格类型。
      */
     private PersonalityType findType(String code) {
         PersonalityType type = typeMapper.selectOne(new LambdaQueryWrapper<PersonalityType>()
@@ -102,7 +102,7 @@ public class PersonalityServiceImpl implements PersonalityService {
     }
 
     /**
-     * Converts data to card.
+     * 转换为卡片视图对象。
      */
     private PersonalityCardVO toCard(PersonalityType type) {
         PersonalityCardVO vo = new PersonalityCardVO();
@@ -111,7 +111,7 @@ public class PersonalityServiceImpl implements PersonalityService {
     }
 
     /**
-     * Fills card.
+     * 填充卡片展示信息。
      */
     private void fillCard(PersonalityCardVO vo, PersonalityType type) {
         vo.setId(type.getId());
@@ -124,7 +124,7 @@ public class PersonalityServiceImpl implements PersonalityService {
     }
 
     /**
-     * Converts data to variant.
+     * 转换为人格变体对象。
      */
     private PersonalityVariantVO toVariant(PersonalityVariant entity) {
         PersonalityVariantVO vo = new PersonalityVariantVO();

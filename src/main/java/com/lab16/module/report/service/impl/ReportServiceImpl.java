@@ -27,7 +27,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
 /**
- * Service implementation for report operations.
+ * 实现举报相关业务逻辑的服务类。
  */
 @Service
 public class ReportServiceImpl implements ReportService {
@@ -47,7 +47,7 @@ public class ReportServiceImpl implements ReportService {
     }
 
     /**
-     * Handles the reasons flow.
+     * 查询举报原因列表。
      */
     @Override
     public List<Map<String, String>> reasons() {
@@ -63,7 +63,7 @@ public class ReportServiceImpl implements ReportService {
     }
 
     /**
-     * Creates the requested resource.
+     * 创建举报。
      */
     @Override
     public void create(CreateReportDTO dto, Long reporterId) {
@@ -78,7 +78,7 @@ public class ReportServiceImpl implements ReportService {
     }
 
     /**
-     * Handles the page flow.
+     * 分页查询举报数据。
      */
     @Override
     public PageResult<AdminReportVO> page(ReportQueryDTO dto) {
@@ -97,7 +97,7 @@ public class ReportServiceImpl implements ReportService {
     }
 
     /**
-     * Handles the process flow.
+     * 处理处理逻辑。
      */
     @Override
     public void process(Long id, ProcessReportDTO dto, Long adminId) {
@@ -113,7 +113,7 @@ public class ReportServiceImpl implements ReportService {
     }
 
     /**
-     * Converts data to admin vo.
+     * 转换为后台视图对象。
      */
     private AdminReportVO toAdminVO(Report report) {
         AdminReportVO vo = new AdminReportVO();
@@ -136,7 +136,7 @@ public class ReportServiceImpl implements ReportService {
     }
 
     /**
-     * Fills reporter.
+     * 处理fill Reporter逻辑。
      */
     private void fillReporter(AdminReportVO vo, Long reporterId) {
         User user = userMapper.selectById(reporterId);
@@ -151,7 +151,7 @@ public class ReportServiceImpl implements ReportService {
     }
 
     /**
-     * Fills handler.
+     * 处理fill 处理器逻辑。
      */
     private void fillHandler(AdminReportVO vo, Long handlerId) {
         if (handlerId == null) {
@@ -164,7 +164,7 @@ public class ReportServiceImpl implements ReportService {
     }
 
     /**
-     * Handles the target summary flow.
+     * 构建举报目标摘要。
      */
     private String targetSummary(String targetType, Long targetId) {
         if ("POST".equals(targetType)) {
@@ -183,7 +183,7 @@ public class ReportServiceImpl implements ReportService {
     }
 
     /**
-     * Handles the reason label flow.
+     * 获取举报原因标签。
      */
     private String reasonLabel(String reasonType) {
         return reasons().stream()
@@ -194,14 +194,14 @@ public class ReportServiceImpl implements ReportService {
     }
 
     /**
-     * Parses start.
+     * 解析开始时间。
      */
     private LocalDateTime parseStart(String date) {
         return StringUtils.hasText(date) ? LocalDate.parse(date).atStartOfDay() : null;
     }
 
     /**
-     * Parses end.
+     * 解析结束时间。
      */
     private LocalDateTime parseEnd(String date) {
         return StringUtils.hasText(date) ? LocalDate.parse(date).plusDays(1).atStartOfDay().minusNanos(1) : null;

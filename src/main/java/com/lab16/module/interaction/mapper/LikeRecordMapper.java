@@ -5,7 +5,7 @@ import com.lab16.module.interaction.entity.LikeRecord;
 import org.apache.ibatis.annotations.Mapper;
 
 /**
- * MyBatis mapper for like record persistence operations.
+ * 负责点赞记录数据访问的 Mapper 接口。
  */
 @Mapper
 public interface LikeRecordMapper extends BaseMapper<LikeRecord> {

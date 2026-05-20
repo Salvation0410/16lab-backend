@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * REST controller for admin dashboard operations.
+ * 处理后台看板相关请求的控制器。
  */
 @RestController
 @RequestMapping("/api/admin/dashboard")
@@ -30,7 +30,7 @@ public class AdminDashboardController {
     }
 
     /**
-     * Handles the statistics flow for the API request.
+     * 查询统计数据。
      */
     @GetMapping("/statistics")
     public Result<Map<String, Object>> statistics() {

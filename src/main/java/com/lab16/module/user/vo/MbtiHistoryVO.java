@@ -4,7 +4,7 @@ import java.time.LocalDateTime;
 import lombok.Data;
 
 /**
- * View object for mbti history responses.
+ * MBTI 历史响应视图对象。
  */
 @Data
 public class MbtiHistoryVO {

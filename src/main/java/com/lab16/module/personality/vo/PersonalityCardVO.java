@@ -3,7 +3,7 @@ package com.lab16.module.personality.vo;
 import lombok.Data;
 
 /**
- * View object for personality card responses.
+ * 人格卡片响应视图对象。
  */
 @Data
 public class PersonalityCardVO {

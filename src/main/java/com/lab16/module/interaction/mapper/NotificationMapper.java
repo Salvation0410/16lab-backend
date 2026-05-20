@@ -5,7 +5,7 @@ import com.lab16.module.interaction.entity.Notification;
 import org.apache.ibatis.annotations.Mapper;
 
 /**
- * MyBatis mapper for notification persistence operations.
+ * 负责通知数据访问的 Mapper 接口。
  */
 @Mapper
 public interface NotificationMapper extends BaseMapper<Notification> {

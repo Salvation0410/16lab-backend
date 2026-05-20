@@ -22,7 +22,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * REST controller for admin mbti question operations.
+ * 处理后台 MBTI 题目相关请求的控制器。
  */
 @RestController
 @RequestMapping("/api/admin/mbti")
@@ -48,7 +48,7 @@ public class AdminMbtiQuestionController {
     }
 
     /**
-     * Handles the question detail flow for the API request.
+     * 查询题目详情。
      */
     @GetMapping("/questions/{id}")
     public Result<MbtiQuestion> questionDetail(@PathVariable Long id) {
@@ -56,7 +56,7 @@ public class AdminMbtiQuestionController {
     }
 
     /**
-     * Creates question for the API request.
+     * 创建题目。
      */
     @PostMapping("/questions")
     public Result<MbtiQuestion> createQuestion(@RequestBody MbtiQuestion question) {
@@ -68,7 +68,7 @@ public class AdminMbtiQuestionController {
     }
 
     /**
-     * Updates question for the API request.
+     * 更新题目。
      */
     @PutMapping("/questions/{id}")
     public Result<MbtiQuestion> updateQuestion(@PathVariable Long id, @RequestBody MbtiQuestion question) {
@@ -79,7 +79,7 @@ public class AdminMbtiQuestionController {
     }
 
     /**
-     * Deletes question for the API request.
+     * 删除题目。
      */
     @DeleteMapping("/questions/{id}")
     public Result<Void> deleteQuestion(@PathVariable Long id) {
@@ -90,7 +90,7 @@ public class AdminMbtiQuestionController {
     }
 
     /**
-     * Handles the option list flow for the API request.
+     * 查询选项列表。
      */
     @GetMapping("/questions/{questionId}/options")
     public Result<List<MbtiOption>> optionList(@PathVariable Long questionId) {
@@ -100,7 +100,7 @@ public class AdminMbtiQuestionController {
     }
 
     /**
-     * Creates option for the API request.
+     * 创建选项。
      */
     @PostMapping("/questions/{questionId}/options")
     public Result<MbtiOption> createOption(@PathVariable Long questionId, @RequestBody MbtiOption option) {
@@ -114,7 +114,7 @@ public class AdminMbtiQuestionController {
     }
 
     /**
-     * Updates option for the API request.
+     * 更新选项。
      */
     @PutMapping("/options/{id}")
     public Result<MbtiOption> updateOption(@PathVariable Long id, @RequestBody MbtiOption option) {
@@ -125,7 +125,7 @@ public class AdminMbtiQuestionController {
     }
 
     /**
-     * Deletes option for the API request.
+     * 删除选项。
      */
     @DeleteMapping("/options/{id}")
     public Result<Void> deleteOption(@PathVariable Long id) {
@@ -135,7 +135,7 @@ public class AdminMbtiQuestionController {
     }
 
     /**
-     * Returns question and fails when it is unavailable.
+     * 获取题目，不存在时抛出异常。
      */
     private MbtiQuestion requireQuestion(Long id) {
         MbtiQuestion question = questionMapper.selectById(id);
@@ -146,7 +146,7 @@ public class AdminMbtiQuestionController {
     }
 
     /**
-     * Returns option and fails when it is unavailable.
+     * 获取选项，不存在时抛出异常。
      */
     private MbtiOption requireOption(Long id) {
         MbtiOption option = optionMapper.selectById(id);

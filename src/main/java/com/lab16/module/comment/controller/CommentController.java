@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * REST controller for comment operations.
+ * 处理评论相关请求的控制器。
  */
 @RestController
 @RequestMapping("/api")
@@ -30,7 +30,7 @@ public class CommentController {
     }
 
     /**
-     * Handles the list flow for the API request.
+     * 查询评论列表。
      */
     @GetMapping("/posts/{postId}/comments")
     public Result<PageResult<CommentVO>> list(@PathVariable Long postId, @RequestParam(defaultValue = "1") Integer page, @RequestParam(defaultValue = "10") Integer size) {
@@ -38,7 +38,7 @@ public class CommentController {
     }
 
     /**
-     * Creates the requested resource for the API request.
+     * 创建评论。
      */
     @PostMapping("/posts/{postId}/comments")
     public Result<CommentVO> create(@PathVariable Long postId, @Valid @RequestBody CreateCommentDTO dto) {
@@ -46,7 +46,7 @@ public class CommentController {
     }
 
     /**
-     * Creates a reply for the target resource for the API request.
+     * 回复评论。
      */
     @PostMapping("/comments/{id}/reply")
     public Result<CommentVO> reply(@PathVariable Long id, @Valid @RequestBody CreateCommentDTO dto) {
@@ -54,7 +54,7 @@ public class CommentController {
     }
 
     /**
-     * Deletes the requested resource for the API request.
+     * 删除评论。
      */
     @DeleteMapping("/comments/{id}")
     public Result<Void> delete(@PathVariable Long id) {

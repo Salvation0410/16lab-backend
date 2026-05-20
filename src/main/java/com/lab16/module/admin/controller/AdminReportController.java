@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * REST controller for admin report operations.
+ * 处理后台举报相关请求的控制器。
  */
 @RestController
 @RequestMapping("/api/admin/reports")
@@ -30,7 +30,7 @@ public class AdminReportController {
     }
 
     /**
-     * Handles the page flow for the API request.
+     * 分页查询后台举报数据。
      */
     @GetMapping
     public Result<PageResult<AdminReportVO>> page(ReportQueryDTO dto) {
@@ -38,7 +38,7 @@ public class AdminReportController {
     }
 
     /**
-     * Handles the process flow for the API request.
+     * 处理处理逻辑。
      */
     @PutMapping("/{id}/process")
     public Result<Void> process(@PathVariable Long id, @Valid @RequestBody ProcessReportDTO dto) {

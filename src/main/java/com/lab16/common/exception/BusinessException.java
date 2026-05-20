@@ -3,7 +3,7 @@ package com.lab16.common.exception;
 import lombok.Getter;
 
 /**
- * Common exception type used by the backend.
+ * 封装业务异常信息的基础异常类型。
  */
 @Getter
 public class BusinessException extends RuntimeException {

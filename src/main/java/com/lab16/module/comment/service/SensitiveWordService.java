@@ -3,7 +3,7 @@ package com.lab16.module.comment.service;
 import java.util.List;
 
 /**
- * Service contract for sensitive word operations.
+ * 定义敏感词相关业务能力的服务接口。
  */
 public interface SensitiveWordService {
 

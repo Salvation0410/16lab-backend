@@ -4,7 +4,7 @@ import java.time.LocalDateTime;
 import lombok.Data;
 
 /**
- * View object for search post responses.
+ * 搜索帖子响应视图对象。
  */
 @Data
 public class SearchPostVO {

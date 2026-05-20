@@ -23,7 +23,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
 /**
- * Service implementation for ai conversation operations.
+ * 实现AI 会话相关业务逻辑的服务类。
  */
 @Service
 public class AiConversationServiceImpl implements AiConversationService {
@@ -51,7 +51,7 @@ public class AiConversationServiceImpl implements AiConversationService {
     }
 
     /**
-     * Creates the requested resource.
+     * 创建AI 会话。
      */
     @Override
     public AiConversationVO create(CreateAiConversationDTO dto, Long userId) {
@@ -66,7 +66,7 @@ public class AiConversationServiceImpl implements AiConversationService {
     }
 
     /**
-     * Handles the list flow.
+     * 查询AI 会话列表。
      */
     @Override
     public List<AiConversationVO> list(Long userId) {
@@ -80,7 +80,7 @@ public class AiConversationServiceImpl implements AiConversationService {
     }
 
     /**
-     * Handles the messages flow.
+     * 查询会话消息列表。
      */
     @Override
     public List<AiMessageVO> messages(Long conversationId, Long userId) {
@@ -94,7 +94,7 @@ public class AiConversationServiceImpl implements AiConversationService {
     }
 
     /**
-     * Handles the chat flow.
+     * 处理对话消息并生成回复。
      */
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -122,7 +122,7 @@ public class AiConversationServiceImpl implements AiConversationService {
     }
 
     /**
-     * Persists conversation turn.
+     * 保存本轮会话消息。
      */
     private AiReplyVO saveConversationTurn(Long conversationId, String userContent, String reply) {
         AiMessage userMessage = new AiMessage();
@@ -141,7 +141,7 @@ public class AiConversationServiceImpl implements AiConversationService {
     }
 
     /**
-     * Validates content.
+     * 校验内容是否合法。
      */
     private void validateContent(String content) {
         List<String> hitWords = sensitiveWordService.hitWords(content);
@@ -151,7 +151,7 @@ public class AiConversationServiceImpl implements AiConversationService {
     }
 
     /**
-     * Handles the recent history flow.
+     * 获取最近的历史消息。
      */
     private List<AiChatMessage> recentHistory(Long conversationId) {
         return messageMapper.selectList(new LambdaQueryWrapper<AiMessage>()
@@ -165,7 +165,7 @@ public class AiConversationServiceImpl implements AiConversationService {
     }
 
     /**
-     * Converts data to minimax role.
+     * 转换为 Minimax 角色标识。
      */
     private String toMinimaxRole(String role) {
         if ("ASSISTANT".equalsIgnoreCase(role)) {
@@ -175,7 +175,7 @@ public class AiConversationServiceImpl implements AiConversationService {
     }
 
     /**
-     * Handles the normalize mbti flow.
+     * 规范化 MBTI 类型。
      */
     private String normalizeMbti(String mbti) {
         if (!StringUtils.hasText(mbti)) {
@@ -189,7 +189,7 @@ public class AiConversationServiceImpl implements AiConversationService {
     }
 
     /**
-     * Returns owner and fails when it is unavailable.
+     * 校验归属关系并返回会话对象。
      */
     private AiConversation requireOwner(Long conversationId, Long userId) {
         AiConversation conversation = conversationMapper.selectById(conversationId);
@@ -200,7 +200,7 @@ public class AiConversationServiceImpl implements AiConversationService {
     }
 
     /**
-     * Converts data to conversation vo.
+     * 转换为会话视图对象。
      */
     private AiConversationVO toConversationVO(AiConversation entity) {
         AiConversationVO vo = new AiConversationVO();
@@ -213,7 +213,7 @@ public class AiConversationServiceImpl implements AiConversationService {
     }
 
     /**
-     * Converts data to message vo.
+     * 转换为消息视图对象。
      */
     private AiMessageVO toMessageVO(AiMessage entity) {
         AiMessageVO vo = new AiMessageVO();

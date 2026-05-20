@@ -5,7 +5,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 /**
- * View object for ai reply responses.
+ * AI 回复响应视图对象。
  */
 @Data
 @NoArgsConstructor

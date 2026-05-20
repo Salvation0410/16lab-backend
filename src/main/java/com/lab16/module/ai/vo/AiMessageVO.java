@@ -4,7 +4,7 @@ import java.time.LocalDateTime;
 import lombok.Data;
 
 /**
- * View object for ai message responses.
+ * AI 消息响应视图对象。
  */
 @Data
 public class AiMessageVO {

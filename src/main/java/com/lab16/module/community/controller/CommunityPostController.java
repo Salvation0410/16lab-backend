@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * REST controller for community post operations.
+ * 处理社区帖子相关请求的控制器。
  */
 @RestController
 @RequestMapping("/api/communities")

@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * REST controller for community operations.
+ * 处理社区相关请求的控制器。
  */
 @RestController
 @RequestMapping("/api/communities")
@@ -24,7 +24,7 @@ public class CommunityController {
     }
 
     /**
-     * Handles the list flow for the API request.
+     * 查询社区列表。
      */
     @GetMapping
     public Result<List<CommunityVO>> list(@RequestParam(required = false) String type) {
@@ -32,7 +32,7 @@ public class CommunityController {
     }
 
     /**
-     * Loads the detailed view of the requested resource.
+     * 查询社区详情。
      */
     @GetMapping("/{id}")
     public Result<CommunityVO> detail(@PathVariable Long id) {

@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * REST controller for interaction operations.
+ * 处理互动相关请求的控制器。
  */
 @RestController
 @RequestMapping("/api")
@@ -23,7 +23,7 @@ public class InteractionController {
     }
 
     /**
-     * Handles the like post flow for the API request.
+     * 处理点赞帖子逻辑。
      */
     @PostMapping("/posts/{id}/like")
     public Result<ToggleResultVO> likePost(@PathVariable Long id) {
@@ -31,7 +31,7 @@ public class InteractionController {
     }
 
     /**
-     * Handles the like comment flow for the API request.
+     * 处理点赞评论逻辑。
      */
     @PostMapping("/comments/{id}/like")
     public Result<ToggleResultVO> likeComment(@PathVariable Long id) {
@@ -39,7 +39,7 @@ public class InteractionController {
     }
 
     /**
-     * Handles the favorite flow for the API request.
+     * 处理收藏逻辑。
      */
     @PostMapping("/posts/{id}/favorite")
     public Result<ToggleResultVO> favorite(@PathVariable Long id) {
@@ -47,7 +47,7 @@ public class InteractionController {
     }
 
     /**
-     * Handles the follow flow for the API request.
+     * 处理关注逻辑。
      */
     @PostMapping("/users/{id}/follow")
     public Result<ToggleResultVO> follow(@PathVariable Long id) {
@@ -55,7 +55,7 @@ public class InteractionController {
     }
 
     /**
-     * Handles the follow community flow for the API request.
+     * 处理关注社区逻辑。
      */
     @PostMapping("/communities/{id}/follow")
     public Result<ToggleResultVO> followCommunity(@PathVariable Long id) {

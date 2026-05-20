@@ -21,7 +21,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * REST controller for post operations.
+ * 处理帖子相关请求的控制器。
  */
 @RestController
 @RequestMapping("/api/posts")
@@ -34,7 +34,7 @@ public class PostController {
     }
 
     /**
-     * Handles the hot flow for the API request.
+     * 查询热门帖子列表。
      */
     @GetMapping("/hot")
     public Result<PageResult<PostCardVO>> hot(@RequestParam(defaultValue = "1") Integer page, @RequestParam(defaultValue = "10") Integer size) {
@@ -42,7 +42,7 @@ public class PostController {
     }
 
     /**
-     * Handles the following flow for the API request.
+     * 查询关注流帖子列表。
      */
     @GetMapping("/following")
     public Result<PageResult<PostCardVO>> following(@RequestParam(defaultValue = "1") Integer page, @RequestParam(defaultValue = "10") Integer size) {
@@ -50,7 +50,7 @@ public class PostController {
     }
 
     /**
-     * Handles the by tag flow for the API request.
+     * 按标签查询帖子列表。
      */
     @GetMapping("/by-tag")
     public Result<PageResult<PostCardVO>> byTag(@RequestParam String tag, @RequestParam(defaultValue = "1") Integer page, @RequestParam(defaultValue = "10") Integer size) {
@@ -58,7 +58,7 @@ public class PostController {
     }
 
     /**
-     * Loads the detailed view of the requested resource.
+     * 查询帖子详情。
      */
     @GetMapping("/{id}")
     public Result<PostDetailVO> detail(@PathVariable Long id) {
@@ -66,7 +66,7 @@ public class PostController {
     }
 
     /**
-     * Creates the requested resource for the API request.
+     * 创建帖子。
      */
     @PostMapping
     public Result<PostSubmitVO> create(@Valid @RequestBody CreatePostDTO dto) {
@@ -74,7 +74,7 @@ public class PostController {
     }
 
     /**
-     * Updates the requested resource for the API request.
+     * 更新帖子。
      */
     @PutMapping("/{id}")
     public Result<PostSubmitVO> edit(@PathVariable Long id, @Valid @RequestBody UpdatePostDTO dto) {
@@ -82,7 +82,7 @@ public class PostController {
     }
 
     /**
-     * Handles the view flow for the API request.
+     * 记录帖子浏览次数。
      */
     @PostMapping("/{id}/view")
     public Result<Void> view(@PathVariable Long id) {
@@ -91,7 +91,7 @@ public class PostController {
     }
 
     /**
-     * Deletes the requested resource for the API request.
+     * 删除帖子。
      */
     @DeleteMapping("/{id}")
     public Result<Void> delete(@PathVariable Long id) {

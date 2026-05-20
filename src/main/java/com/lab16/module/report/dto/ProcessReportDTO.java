@@ -5,7 +5,7 @@ import jakarta.validation.constraints.Size;
 import lombok.Data;
 
 /**
- * Data transfer object for process report requests.
+ * 处理举报请求参数对象。
  */
 @Data
 public class ProcessReportDTO {

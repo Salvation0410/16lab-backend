@@ -11,7 +11,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
 /**
- * Service implementation for community operations.
+ * 实现社区相关业务逻辑的服务类。
  */
 @Service
 public class CommunityServiceImpl implements CommunityService {
@@ -23,7 +23,7 @@ public class CommunityServiceImpl implements CommunityService {
     }
 
     /**
-     * Handles the list flow.
+     * 查询社区列表。
      */
     @Override
     public List<CommunityVO> list(String type) {
@@ -37,7 +37,7 @@ public class CommunityServiceImpl implements CommunityService {
     }
 
     /**
-     * Loads the detailed view of the requested resource.
+     * 查询社区详情。
      */
     @Override
     public CommunityVO detail(Long id) {
@@ -49,7 +49,7 @@ public class CommunityServiceImpl implements CommunityService {
     }
 
     /**
-     * Converts data to vo.
+     * 转换为视图对象。
      */
     private CommunityVO toVO(Community community) {
         CommunityVO vo = new CommunityVO();

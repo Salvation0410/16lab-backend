@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Service contract for report operations.
+ * 定义举报相关业务能力的服务接口。
  */
 public interface ReportService {
 

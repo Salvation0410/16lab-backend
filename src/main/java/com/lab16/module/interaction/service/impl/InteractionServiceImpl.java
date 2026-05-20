@@ -26,7 +26,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Service implementation for interaction operations.
+ * 实现互动相关业务逻辑的服务类。
  */
 @Service
 public class InteractionServiceImpl implements InteractionService {
@@ -63,7 +63,7 @@ public class InteractionServiceImpl implements InteractionService {
     }
 
     /**
-     * Converts data to ggle post like.
+     * 切换帖子点赞状态。
      */
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -83,7 +83,7 @@ public class InteractionServiceImpl implements InteractionService {
     }
 
     /**
-     * Converts data to ggle comment like.
+     * 切换评论点赞状态。
      */
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -104,7 +104,7 @@ public class InteractionServiceImpl implements InteractionService {
     }
 
     /**
-     * Converts data to ggle favorite.
+     * 切换帖子收藏状态。
      */
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -131,7 +131,7 @@ public class InteractionServiceImpl implements InteractionService {
     }
 
     /**
-     * Converts data to ggle follow.
+     * 切换用户关注状态。
      */
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -158,7 +158,7 @@ public class InteractionServiceImpl implements InteractionService {
     }
 
     /**
-     * Converts data to ggle community follow.
+     * 切换社区关注状态。
      */
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -184,7 +184,7 @@ public class InteractionServiceImpl implements InteractionService {
     }
 
     /**
-     * Converts data to ggle like.
+     * 切换通用点赞状态。
      */
     private ToggleResultVO toggleLike(String targetType, Long targetId, Long userId) {
         LikeRecord old = likeMapper.selectOne(new LambdaQueryWrapper<LikeRecord>().eq(LikeRecord::getUserId, userId).eq(LikeRecord::getTargetType, targetType).eq(LikeRecord::getTargetId, targetId));
@@ -201,7 +201,7 @@ public class InteractionServiceImpl implements InteractionService {
     }
 
     /**
-     * Returns post and fails when it is unavailable.
+     * 获取帖子，不存在时抛出异常。
      */
     private Post requirePost(Long postId) {
         Post post = postMapper.selectById(postId);
@@ -212,7 +212,7 @@ public class InteractionServiceImpl implements InteractionService {
     }
 
     /**
-     * Handles the add profile count flow.
+     * 更新用户资料统计字段。
      */
     private void addProfileCount(Long userId, String field, int delta) {
         UserProfile profile = userProfileMapper.selectOne(new LambdaQueryWrapper<UserProfile>().eq(UserProfile::getUserId, userId));
@@ -232,14 +232,14 @@ public class InteractionServiceImpl implements InteractionService {
     }
 
     /**
-     * Handles the non negative flow.
+     * 将数值限制为非负。
      */
     private int nonNegative(int value) {
         return Math.max(value, 0);
     }
 
     /**
-     * Handles the notify if not self flow.
+     * 在非本人操作时发送通知。
      */
     private void notifyIfNotSelf(Long receiverId, Long actorId, String type, String title, String content, String targetType, Long targetId) {
         if (receiverId != null && !receiverId.equals(actorId)) {
@@ -248,7 +248,7 @@ public class InteractionServiceImpl implements InteractionService {
     }
 
     /**
-     * Returns a safe title value.
+     * 返回安全可展示的标题。
      */
     private String safeTitle(String title) {
         if (title == null || title.isBlank()) {

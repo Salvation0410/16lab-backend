@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * REST controller for report operations.
+ * 处理举报相关请求的控制器。
  */
 @RestController
 @RequestMapping("/api/reports")
@@ -27,7 +27,7 @@ public class ReportController {
     }
 
     /**
-     * Handles the reasons flow for the API request.
+     * 查询举报原因列表。
      */
     @GetMapping("/reasons")
     public Result<List<Map<String, String>>> reasons() {
@@ -35,7 +35,7 @@ public class ReportController {
     }
 
     /**
-     * Creates the requested resource for the API request.
+     * 创建举报。
      */
     @PostMapping
     public Result<Void> create(@Valid @RequestBody CreateReportDTO dto) {

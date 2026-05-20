@@ -8,7 +8,7 @@ import com.lab16.module.post.vo.PostDetailVO;
 import com.lab16.module.post.vo.PostSubmitVO;
 
 /**
- * Service contract for post operations.
+ * 定义帖子相关业务能力的服务接口。
  */
 public interface PostService {
 

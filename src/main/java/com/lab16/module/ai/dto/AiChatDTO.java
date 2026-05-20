@@ -4,7 +4,7 @@ import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 
 /**
- * Data transfer object for ai chat requests.
+ * AI 对话请求参数对象。
  */
 @Data
 public class AiChatDTO {

@@ -4,7 +4,7 @@ import jakarta.validation.constraints.Pattern;
 import lombok.Data;
 
 /**
- * Data transfer object for update mbti requests.
+ * 更新 MBTI请求参数对象。
  */
 @Data
 public class UpdateMbtiDTO {

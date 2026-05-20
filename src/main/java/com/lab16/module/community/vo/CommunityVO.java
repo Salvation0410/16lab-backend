@@ -3,7 +3,7 @@ package com.lab16.module.community.vo;
 import lombok.Data;
 
 /**
- * View object for community responses.
+ * 社区响应视图对象。
  */
 @Data
 public class CommunityVO {

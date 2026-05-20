@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 import lombok.Data;
 
 /**
- * Persistence entity for sensitive word data.
+ * 敏感词对应的持久化实体。
  */
 @Data
 @TableName("sensitive_word")

@@ -1,7 +1,7 @@
 package com.lab16.common.enums;
 
 /**
- * Enumeration describing user role enum options.
+ * 用户角色 Enum枚举定义。
  */
 public enum UserRoleEnum {
     USER,

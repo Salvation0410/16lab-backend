@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * REST controller for auth operations.
+ * 处理认证相关请求的控制器。
  */
 @RestController
 @RequestMapping("/api/auth")
@@ -31,7 +31,7 @@ public class AuthController {
     }
 
     /**
-     * Creates the login captcha payload for the API request.
+     * 生成登录图形验证码。
      */
     @GetMapping("/captcha")
     public Result<CaptchaVO> captcha() {
@@ -39,7 +39,7 @@ public class AuthController {
     }
 
     /**
-     * Sends email code for the API request.
+     * 发送邮箱验证码。
      */
     @PostMapping("/email-code")
     public Result<Void> sendEmailCode(@Valid @RequestBody SendEmailCodeDTO dto) {
@@ -48,7 +48,7 @@ public class AuthController {
     }
 
     /**
-     * Registers by email for the API request.
+     * 通过邮箱完成注册。
      */
     @PostMapping("/register/email")
     public Result<Void> registerByEmail(@Valid @RequestBody EmailRegisterDTO dto) {
@@ -57,7 +57,7 @@ public class AuthController {
     }
 
     /**
-     * Authenticates a user with password credentials for the API request.
+     * 使用账号密码登录。
      */
     @PostMapping("/login/password")
     public Result<LoginVO> passwordLogin(@Valid @RequestBody PasswordLoginDTO dto) {
@@ -65,7 +65,7 @@ public class AuthController {
     }
 
     /**
-     * Authenticates a user with an email code for the API request.
+     * 使用邮箱验证码登录。
      */
     @PostMapping("/login/email-code")
     public Result<LoginVO> emailCodeLogin(@Valid @RequestBody EmailCodeLoginDTO dto) {
@@ -73,7 +73,7 @@ public class AuthController {
     }
 
     /**
-     * Handles the set password flow for the API request.
+     * 设置登录密码。
      */
     @PostMapping("/set-password")
     public Result<Void> setPassword(@Valid @RequestBody SetPasswordDTO dto) {
@@ -82,7 +82,7 @@ public class AuthController {
     }
 
     /**
-     * Returns the current authenticated user context.
+     * 获取当前登录用户信息。
      */
     @GetMapping("/me")
     public Result<LoginVO> me() {
@@ -90,7 +90,7 @@ public class AuthController {
     }
 
     /**
-     * Completes the logout request for the API request.
+     * 处理退出登录请求。
      */
     @PostMapping("/logout")
     public Result<Void> logout() {

@@ -9,7 +9,7 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 /**
- * Security component for login user handling.
+ * 登录用户相关的安全组件。
  */
 @Data
 @AllArgsConstructor
@@ -20,7 +20,7 @@ public class LoginUser implements UserDetails {
     private String role;
 
     /**
-     * Returns authorities.
+     * 返回权限集合。
      */
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
@@ -28,7 +28,7 @@ public class LoginUser implements UserDetails {
     }
 
     /**
-     * Returns password.
+     * 返回密码摘要。
      */
     @Override
     public String getPassword() {
@@ -36,7 +36,7 @@ public class LoginUser implements UserDetails {
     }
 
     /**
-     * Handles the is account non expired flow.
+     * 判断账号是否未过期。
      */
     @Override
     public boolean isAccountNonExpired() {
@@ -44,7 +44,7 @@ public class LoginUser implements UserDetails {
     }
 
     /**
-     * Handles the is account non locked flow.
+     * 判断账号是否未锁定。
      */
     @Override
     public boolean isAccountNonLocked() {
@@ -52,7 +52,7 @@ public class LoginUser implements UserDetails {
     }
 
     /**
-     * Handles the is credentials non expired flow.
+     * 判断凭证是否未过期。
      */
     @Override
     public boolean isCredentialsNonExpired() {
@@ -60,7 +60,7 @@ public class LoginUser implements UserDetails {
     }
 
     /**
-     * Handles the is enabled flow.
+     * 判断账号是否启用。
      */
     @Override
     public boolean isEnabled() {

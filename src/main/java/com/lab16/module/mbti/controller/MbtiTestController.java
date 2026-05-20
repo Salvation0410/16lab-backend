@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * REST controller for mbti test operations.
+ * 处理MBTI 测试相关请求的控制器。
  */
 @RestController
 @RequestMapping("/api/mbti")
@@ -29,7 +29,7 @@ public class MbtiTestController {
     }
 
     /**
-     * Handles the questions flow for the API request.
+     * 查询 MBTI 题目列表。
      */
     @GetMapping("/questions")
     public Result<List<MbtiQuestionVO>> questions() {
@@ -37,7 +37,7 @@ public class MbtiTestController {
     }
 
     /**
-     * Handles the submit flow for the API request.
+     * 提交 MBTI 测试答案。
      */
     @PostMapping("/submit")
     public Result<MbtiResultVO> submit(@Valid @RequestBody SubmitMbtiTestDTO dto) {
@@ -45,7 +45,7 @@ public class MbtiTestController {
     }
 
     /**
-     * Handles the record flow for the API request.
+     * 查询记录详情。
      */
     @GetMapping("/records/{id}")
     public Result<MbtiResultVO> record(@PathVariable Long id) {
@@ -53,7 +53,7 @@ public class MbtiTestController {
     }
 
     /**
-     * Persists to profile for the API request.
+     * 将结果保存到用户资料。
      */
     @PostMapping("/records/{id}/save-to-profile")
     public Result<Void> saveToProfile(@PathVariable Long id) {

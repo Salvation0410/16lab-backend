@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 import lombok.Data;
 
 /**
- * Persistence entity for comment data.
+ * 评论对应的持久化实体。
  */
 @Data
 @TableName("comment")

@@ -4,7 +4,7 @@ import java.util.Map;
 import lombok.Data;
 
 /**
- * View object for mbti result responses.
+ * MBTI 结果响应视图对象。
  */
 @Data
 public class MbtiResultVO {

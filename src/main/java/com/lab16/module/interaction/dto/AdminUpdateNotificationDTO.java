@@ -4,7 +4,7 @@ import jakarta.validation.constraints.Size;
 import lombok.Data;
 
 /**
- * Data transfer object for admin update notification requests.
+ * 后台更新通知请求参数对象。
  */
 @Data
 public class AdminUpdateNotificationDTO {

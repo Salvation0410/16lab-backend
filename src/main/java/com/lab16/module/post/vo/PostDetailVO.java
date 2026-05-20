@@ -4,7 +4,7 @@ import java.util.List;
 import lombok.Data;
 
 /**
- * View object for post detail responses.
+ * 帖子详情响应视图对象。
  */
 @Data
 public class PostDetailVO extends PostCardVO {

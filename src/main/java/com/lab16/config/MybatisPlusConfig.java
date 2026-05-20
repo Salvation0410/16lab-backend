@@ -7,13 +7,13 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 /**
- * Spring configuration for mybatis plus support.
+ * MyBatis Plus相关配置类。
  */
 @Configuration
 public class MybatisPlusConfig {
 
     /**
-     * Handles the mybatis plus interceptor flow.
+     * 创建 MyBatis Plus 拦截器。
      */
     @Bean
     public MybatisPlusInterceptor mybatisPlusInterceptor() {

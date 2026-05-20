@@ -1,4 +1,4 @@
-"""API smoke test utilities for the 16Lab backend."""
+"""16Lab 后端接口冒烟测试脚本与辅助工具。"""
 
 import argparse
 import base64
@@ -24,12 +24,12 @@ SEED_SQL = Path(__file__).with_name("api_test_seed.sql")
 
 
 def log(message: str) -> None:
-    """Prints a message immediately so long-running steps stay visible."""
+    """输出即时日志，方便观察长流程执行进度。"""
     print(message, flush=True)
 
 
 def run_cmd(command: list[str], input_text: str | None = None) -> str:
-    """Runs a shell command from the workspace and returns stdout."""
+    """在项目根目录执行命令并返回标准输出。"""
     result = subprocess.run(
         command,
         input=input_text,
@@ -46,7 +46,7 @@ def run_cmd(command: list[str], input_text: str | None = None) -> str:
 
 
 def seed_database(mysql_user: str, mysql_password: str, mysql_database: str) -> None:
-    """Loads the API test seed data into the configured MySQL database."""
+    """向 MySQL 导入接口测试所需的初始化数据。"""
     log("[seed] 准备测试数据...")
     sql = SEED_SQL.read_text(encoding="utf-8")
     run_cmd([
@@ -59,7 +59,7 @@ def seed_database(mysql_user: str, mysql_password: str, mysql_database: str) -> 
 
 
 def wait_for_http(base_url: str, timeout_seconds: int = 60) -> None:
-    """Polls the backend until the health-critical endpoint starts responding."""
+    """轮询后端接口，直到服务成功启动。"""
     deadline = time.time() + timeout_seconds
     url = base_url.rstrip("/") + "/api/auth/captcha"
     while time.time() < deadline:
@@ -73,14 +73,14 @@ def wait_for_http(base_url: str, timeout_seconds: int = 60) -> None:
 
 
 def decode_result(payload: dict) -> object:
-    """Validates the standard API envelope and returns its data field."""
+    """校验统一响应结构并提取 data 字段。"""
     if payload.get("code") != 200:
         raise RuntimeError(f"接口返回失败: {payload}")
     return payload.get("data")
 
 
 def request(base_url: str, method: str, path: str, token: str | None = None, params: dict | None = None, body: dict | None = None, files: dict | None = None) -> object:
-    """Sends an HTTP request to the backend test target and parses the JSON result."""
+    """向目标接口发送请求并解析 JSON 响应。"""
     url = base_url.rstrip("/") + path
     if params:
         query = urllib.parse.urlencode(params, doseq=True)
@@ -113,7 +113,7 @@ def request(base_url: str, method: str, path: str, token: str | None = None, par
 
 
 def build_multipart(boundary: str, fields: dict, files: dict) -> bytes:
-    """Builds a multipart payload for file upload test requests."""
+    """构造文件上传测试需要的 multipart 请求体。"""
     lines: list[bytes] = []
     for key, value in fields.items():
         lines.append(f"--{boundary}\r\n".encode())
@@ -134,7 +134,7 @@ def build_multipart(boundary: str, fields: dict, files: dict) -> bytes:
 
 
 def hs256_jwt(secret: str, user_id: int, username: str, role: str, expire_seconds: int = 3600) -> str:
-    """Creates a local HS256 JWT that matches the backend security settings."""
+    """生成与后端配置兼容的本地 HS256 JWT。"""
     header = {"alg": "HS256", "typ": "JWT"}
     now = int(time.time())
     payload = {
@@ -152,12 +152,12 @@ def hs256_jwt(secret: str, user_id: int, username: str, role: str, expire_second
 
 
 def b64url(data: bytes) -> str:
-    """Encodes bytes with URL-safe base64 without padding."""
+    """将字节编码为不带填充的 URL 安全 Base64。"""
     return base64.urlsafe_b64encode(data).rstrip(b"=").decode()
 
 
 def parse_captcha_data_url(data_url: str, output_path: Path) -> None:
-    """Extracts the captcha image bytes from a data URL and saves them."""
+    """从 data URL 中提取验证码图片并保存到本地。"""
     if not data_url.startswith("data:image/png;base64,"):
         raise RuntimeError("图片验证码返回格式异常")
     raw = base64.b64decode(data_url.split(",", 1)[1])
@@ -165,12 +165,12 @@ def parse_captcha_data_url(data_url: str, output_path: Path) -> None:
 
 
 def ensure_seed_data(mysql_user: str, mysql_password: str, mysql_database: str) -> None:
-    """Prepares the database seed data required by the smoke tests."""
+    """准备冒烟测试所需的数据库种子数据。"""
     seed_database(mysql_user, mysql_password, mysql_database)
 
 
 def main() -> int:
-    """Runs the end-to-end API smoke test flow."""
+    """执行 16Lab 后端非 AI 接口的端到端冒烟测试。"""
     parser = argparse.ArgumentParser(description="16Lab 非 AI 接口测试脚本")
     parser.add_argument("--base-url", default="http://localhost:8080")
     parser.add_argument("--mysql-user", default="root")
@@ -401,7 +401,7 @@ def main() -> int:
 
 
 def read_captcha_code_from_redis(uuid: str, host: str = "127.0.0.1", port: int = 6379) -> str:
-    """Executes the helper routine for the API smoke test script."""
+    """直接从 Redis 读取图片验证码，便于自动化登录测试。"""
     key = f"captcha:login:{uuid}"
     command = f"*2\r\n$3\r\nGET\r\n${len(key)}\r\n{key}\r\n".encode("utf-8")
     with socket.create_connection((host, port), timeout=5) as client:
@@ -414,7 +414,7 @@ def read_captcha_code_from_redis(uuid: str, host: str = "127.0.0.1", port: int =
 
 
 def parse_redis_bulk_string(raw: bytes) -> str | None:
-    """Executes the helper routine for the API smoke test script."""
+    """解析 Redis 批量字符串协议响应。"""
     if raw.startswith(b"$-1"):
         return None
     match = re.match(rb"\$(\d+)\r\n", raw)
@@ -426,7 +426,7 @@ def parse_redis_bulk_string(raw: bytes) -> str | None:
 
 
 def submit_mbti_test(base_url: str, token: str) -> object:
-    """Executes the helper routine for the API smoke test script."""
+    """按题库结构构造一份可提交的 MBTI 测试答案。"""
     questions = request(base_url, "GET", "/api/mbti/questions")
     answers = []
     direction_cycle = ["E", "S", "T", "J"]

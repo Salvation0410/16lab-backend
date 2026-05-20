@@ -5,7 +5,7 @@ import com.lab16.module.mbti.entity.MbtiOption;
 import org.apache.ibatis.annotations.Mapper;
 
 /**
- * MyBatis mapper for mbti option persistence operations.
+ * 负责MBTI 选项数据访问的 Mapper 接口。
  */
 @Mapper
 public interface MbtiOptionMapper extends BaseMapper<MbtiOption> {

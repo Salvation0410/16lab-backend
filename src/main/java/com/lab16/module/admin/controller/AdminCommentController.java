@@ -24,7 +24,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * REST controller for admin comment operations.
+ * 处理后台评论相关请求的控制器。
  */
 @RestController
 @RequestMapping("/api/admin/comments")
@@ -62,7 +62,7 @@ public class AdminCommentController {
     }
 
     /**
-     * Deletes the requested resource for the API request.
+     * 删除后台评论。
      */
     @DeleteMapping("/{id}")
     public Result<Void> delete(@PathVariable Long id) {
@@ -96,7 +96,7 @@ public class AdminCommentController {
     }
 
     /**
-     * Converts data to vo for the API request.
+     * 转换为视图对象。
      */
     private AdminCommentVO toVO(Comment comment) {
         AdminCommentVO vo = new AdminCommentVO();
@@ -123,14 +123,14 @@ public class AdminCommentController {
     }
 
     /**
-     * Parses start for the API request.
+     * 解析开始时间。
      */
     private LocalDateTime parseStart(String date) {
         return StringUtils.hasText(date) ? LocalDate.parse(date).atStartOfDay() : null;
     }
 
     /**
-     * Parses end for the API request.
+     * 解析结束时间。
      */
     private LocalDateTime parseEnd(String date) {
         return StringUtils.hasText(date) ? LocalDate.parse(date).plusDays(1).atStartOfDay().minusNanos(1) : null;

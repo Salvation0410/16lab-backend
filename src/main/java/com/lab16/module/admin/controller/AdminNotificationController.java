@@ -32,7 +32,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * REST controller for admin notification operations.
+ * 处理后台通知相关请求的控制器。
  */
 @RestController
 @RequestMapping("/api/admin/notifications")
@@ -81,7 +81,7 @@ public class AdminNotificationController {
     }
 
     /**
-     * Sends to user for the API request.
+     * 处理send To 用户逻辑。
      */
     @PostMapping
     public Result<Void> sendToUser(@Valid @RequestBody AdminNotificationDTO dto) {
@@ -91,7 +91,7 @@ public class AdminNotificationController {
     }
 
     /**
-     * Handles the broadcast flow for the API request.
+     * 广播系统通知。
      */
     @PostMapping("/broadcast")
     public Result<Integer> broadcast(@Valid @RequestBody AdminBroadcastNotificationDTO dto) {
@@ -103,7 +103,7 @@ public class AdminNotificationController {
     }
 
     /**
-     * Updates the requested resource for the API request.
+     * 更新。
      */
     @PutMapping("/{id}")
     public Result<AdminNotificationVO> update(@PathVariable Long id, @Valid @RequestBody AdminUpdateNotificationDTO dto) {
@@ -128,7 +128,7 @@ public class AdminNotificationController {
     }
 
     /**
-     * Deletes the requested resource for the API request.
+     * 删除后台通知。
      */
     @DeleteMapping("/{id}")
     public Result<Void> delete(@PathVariable Long id) {
@@ -138,7 +138,7 @@ public class AdminNotificationController {
     }
 
     /**
-     * Converts data to vo for the API request.
+     * 转换为视图对象。
      */
     private AdminNotificationVO toVO(Notification notification) {
         AdminNotificationVO vo = new AdminNotificationVO();
@@ -163,7 +163,7 @@ public class AdminNotificationController {
     }
 
     /**
-     * Returns notification and fails when it is unavailable.
+     * 获取通知，不存在时抛出异常。
      */
     private Notification requireNotification(Long id) {
         Notification notification = notificationMapper.selectById(id);
@@ -174,7 +174,7 @@ public class AdminNotificationController {
     }
 
     /**
-     * Returns user and fails when it is unavailable.
+     * 获取用户，不存在时抛出异常。
      */
     private void requireUser(Long userId) {
         User user = userMapper.selectById(userId);
@@ -184,14 +184,14 @@ public class AdminNotificationController {
     }
 
     /**
-     * Parses start for the API request.
+     * 解析开始时间。
      */
     private LocalDateTime parseStart(String date) {
         return StringUtils.hasText(date) ? LocalDate.parse(date).atStartOfDay() : null;
     }
 
     /**
-     * Parses end for the API request.
+     * 解析结束时间。
      */
     private LocalDateTime parseEnd(String date) {
         return StringUtils.hasText(date) ? LocalDate.parse(date).plusDays(1).atStartOfDay().minusNanos(1) : null;

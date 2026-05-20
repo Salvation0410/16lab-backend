@@ -4,7 +4,7 @@ import java.time.LocalDateTime;
 import lombok.Data;
 
 /**
- * View object for notification responses.
+ * 通知响应视图对象。
  */
 @Data
 public class NotificationVO {

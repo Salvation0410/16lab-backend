@@ -5,7 +5,7 @@ import com.lab16.module.interaction.entity.Follow;
 import org.apache.ibatis.annotations.Mapper;
 
 /**
- * MyBatis mapper for follow persistence operations.
+ * 负责关注数据访问的 Mapper 接口。
  */
 @Mapper
 public interface FollowMapper extends BaseMapper<Follow> {

@@ -5,7 +5,7 @@ import com.lab16.module.mbti.entity.MbtiQuestion;
 import org.apache.ibatis.annotations.Mapper;
 
 /**
- * MyBatis mapper for mbti question persistence operations.
+ * 负责MBTI 题目数据访问的 Mapper 接口。
  */
 @Mapper
 public interface MbtiQuestionMapper extends BaseMapper<MbtiQuestion> {

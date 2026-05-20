@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 import lombok.Data;
 
 /**
- * Persistence entity for notification data.
+ * 通知对应的持久化实体。
  */
 @Data
 @TableName("notification")

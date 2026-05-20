@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 import lombok.Data;
 
 /**
- * Persistence entity for like record data.
+ * 点赞记录对应的持久化实体。
  */
 @Data
 @TableName("like_record")

@@ -3,7 +3,7 @@ package com.lab16.module.search.vo;
 import lombok.Data;
 
 /**
- * View object for search user responses.
+ * 搜索用户响应视图对象。
  */
 @Data
 public class SearchUserVO {

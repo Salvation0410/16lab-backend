@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 import lombok.Data;
 
 /**
- * Persistence entity for report data.
+ * 举报对应的持久化实体。
  */
 @Data
 @TableName("report")

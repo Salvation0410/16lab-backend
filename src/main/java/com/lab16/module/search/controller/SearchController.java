@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * REST controller for search operations.
+ * 处理搜索相关请求的控制器。
  */
 @RestController
 @RequestMapping("/api/search")
@@ -22,7 +22,7 @@ public class SearchController {
     }
 
     /**
-     * Handles the search flow for the API request.
+     * 执行搜索。
      */
     @GetMapping
     public Result<Map<String, Object>> search(@RequestParam String keyword) {

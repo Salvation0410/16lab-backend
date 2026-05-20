@@ -1,7 +1,7 @@
 package com.lab16.common.enums;
 
 /**
- * Enumeration describing user status enum options.
+ * 用户状态 Enum枚举定义。
  */
 public enum UserStatusEnum {
     NORMAL,

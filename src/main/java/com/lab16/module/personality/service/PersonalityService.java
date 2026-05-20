@@ -6,7 +6,7 @@ import com.lab16.module.personality.vo.PersonalityVariantVO;
 import java.util.List;
 
 /**
- * Service contract for personality operations.
+ * 定义人格相关业务能力的服务接口。
  */
 public interface PersonalityService {
 

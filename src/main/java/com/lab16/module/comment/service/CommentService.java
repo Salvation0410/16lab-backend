@@ -5,7 +5,7 @@ import com.lab16.module.comment.dto.CreateCommentDTO;
 import com.lab16.module.comment.vo.CommentVO;
 
 /**
- * Service contract for comment operations.
+ * 定义评论相关业务能力的服务接口。
  */
 public interface CommentService {
 

@@ -8,7 +8,7 @@ import com.lab16.module.ai.vo.AiReplyVO;
 import java.util.List;
 
 /**
- * Service contract for ai conversation operations.
+ * 定义AI 会话相关业务能力的服务接口。
  */
 public interface AiConversationService {
 

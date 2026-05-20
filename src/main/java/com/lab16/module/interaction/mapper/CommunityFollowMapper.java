@@ -5,7 +5,7 @@ import com.lab16.module.interaction.entity.CommunityFollow;
 import org.apache.ibatis.annotations.Mapper;
 
 /**
- * MyBatis mapper for community follow persistence operations.
+ * 负责社区关注数据访问的 Mapper 接口。
  */
 @Mapper
 public interface CommunityFollowMapper extends BaseMapper<CommunityFollow> {

@@ -5,7 +5,7 @@ import java.util.List;
 import lombok.Data;
 
 /**
- * View object for comment responses.
+ * 评论响应视图对象。
  */
 @Data
 public class CommentVO {

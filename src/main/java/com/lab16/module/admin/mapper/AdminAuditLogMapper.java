@@ -5,7 +5,7 @@ import com.lab16.module.admin.entity.AdminAuditLog;
 import org.apache.ibatis.annotations.Mapper;
 
 /**
- * MyBatis mapper for admin audit log persistence operations.
+ * 负责后台审核 Log数据访问的 Mapper 接口。
  */
 @Mapper
 public interface AdminAuditLogMapper extends BaseMapper<AdminAuditLog> {

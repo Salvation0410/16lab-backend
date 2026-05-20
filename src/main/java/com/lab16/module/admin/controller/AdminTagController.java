@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * REST controller for admin tag operations.
+ * 处理后台标签相关请求的控制器。
  */
 @RestController
 @RequestMapping("/api/admin/tags")
@@ -43,7 +43,7 @@ public class AdminTagController {
     }
 
     /**
-     * Creates the requested resource for the API request.
+     * 创建后台标签。
      */
     @PostMapping
     public Result<Tag> create(@RequestBody Tag tag) {
@@ -58,7 +58,7 @@ public class AdminTagController {
     }
 
     /**
-     * Updates the requested resource for the API request.
+     * 更新。
      */
     @PutMapping("/{id}")
     public Result<Tag> update(@PathVariable Long id, @RequestBody Tag tag) {
@@ -69,7 +69,7 @@ public class AdminTagController {
     }
 
     /**
-     * Handles the disable flow for the API request.
+     * 禁用目标数据。
      */
     @DeleteMapping("/{id}")
     public Result<Void> disable(@PathVariable Long id) {
@@ -80,7 +80,7 @@ public class AdminTagController {
     }
 
     /**
-     * Returns tag and fails when it is unavailable.
+     * 获取标签，不存在时抛出异常。
      */
     private Tag requireTag(Long id) {
         Tag tag = tagMapper.selectById(id);

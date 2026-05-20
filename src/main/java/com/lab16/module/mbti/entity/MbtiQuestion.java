@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 import lombok.Data;
 
 /**
- * Persistence entity for mbti question data.
+ * MBTI 题目对应的持久化实体。
  */
 @Data
 @TableName("mbti_question")

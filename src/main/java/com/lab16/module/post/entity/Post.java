@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 import lombok.Data;
 
 /**
- * Persistence entity for post data.
+ * 帖子对应的持久化实体。
  */
 @Data
 @TableName("post")

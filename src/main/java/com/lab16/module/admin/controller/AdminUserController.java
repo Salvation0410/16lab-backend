@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.util.StringUtils;
 
 /**
- * REST controller for admin user operations.
+ * 处理后台用户相关请求的控制器。
  */
 @RestController
 @RequestMapping("/api/admin/users")
@@ -34,7 +34,7 @@ public class AdminUserController {
     }
 
     /**
-     * Handles the page flow for the API request.
+     * 分页查询后台用户数据。
      */
     @GetMapping
     public Result<PageResult<AdminUserVO>> page(@RequestParam(required = false) String keyword, @RequestParam(defaultValue = "1") Integer page, @RequestParam(defaultValue = "10") Integer size) {
@@ -48,7 +48,7 @@ public class AdminUserController {
     }
 
     /**
-     * Handles the ban flow for the API request.
+     * 封禁目标用户。
      */
     @PutMapping("/{id}/ban")
     public Result<Void> ban(@PathVariable Long id) {
@@ -57,7 +57,7 @@ public class AdminUserController {
     }
 
     /**
-     * Handles the unban flow for the API request.
+     * 解除目标用户封禁。
      */
     @PutMapping("/{id}/unban")
     public Result<Void> unban(@PathVariable Long id) {
@@ -66,7 +66,7 @@ public class AdminUserController {
     }
 
     /**
-     * Updates status for the API request.
+     * 更新状态。
      */
     private void updateStatus(Long id, String status) {
         User user = userMapper.selectById(id);
@@ -78,7 +78,7 @@ public class AdminUserController {
     }
 
     /**
-     * Converts data to vo for the API request.
+     * 转换为视图对象。
      */
     private AdminUserVO toVO(User user) {
         AdminUserVO vo = new AdminUserVO();

@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * REST controller for ai conversation operations.
+ * 处理AI 会话相关请求的控制器。
  */
 @RestController
 @RequestMapping("/api/ai/conversations")
@@ -31,7 +31,7 @@ public class AiConversationController {
     }
 
     /**
-     * Handles the list flow for the API request.
+     * 查询AI 会话列表。
      */
     @GetMapping
     public Result<List<AiConversationVO>> list() {
@@ -39,7 +39,7 @@ public class AiConversationController {
     }
 
     /**
-     * Creates the requested resource for the API request.
+     * 创建AI 会话。
      */
     @PostMapping
     public Result<AiConversationVO> create(@RequestBody CreateAiConversationDTO dto) {
@@ -47,7 +47,7 @@ public class AiConversationController {
     }
 
     /**
-     * Handles the messages flow for the API request.
+     * 查询会话消息列表。
      */
     @GetMapping("/{id}/messages")
     public Result<List<AiMessageVO>> messages(@PathVariable Long id) {
@@ -55,7 +55,7 @@ public class AiConversationController {
     }
 
     /**
-     * Handles the chat flow for the API request.
+     * 处理对话消息并生成回复。
      */
     @PostMapping("/{id}/chat")
     public Result<AiReplyVO> chat(@PathVariable Long id, @Valid @RequestBody AiChatDTO dto) {

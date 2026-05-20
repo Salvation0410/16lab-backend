@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * REST controller for admin personality operations.
+ * 处理后台人格相关请求的控制器。
  */
 @RestController
 @RequestMapping("/api/admin/personalities")
@@ -46,7 +46,7 @@ public class AdminPersonalityController {
     }
 
     /**
-     * Loads the detailed view of the requested resource.
+     * 查询后台人格详情。
      */
     @GetMapping("/{id}")
     public Result<PersonalityType> detail(@PathVariable Long id) {
@@ -54,7 +54,7 @@ public class AdminPersonalityController {
     }
 
     /**
-     * Creates the requested resource for the API request.
+     * 创建后台人格。
      */
     @PostMapping
     public Result<PersonalityType> create(@RequestBody PersonalityType personality) {
@@ -69,7 +69,7 @@ public class AdminPersonalityController {
     }
 
     /**
-     * Updates the requested resource for the API request.
+     * 更新。
      */
     @PutMapping("/{id}")
     public Result<PersonalityType> update(@PathVariable Long id, @RequestBody PersonalityType personality) {
@@ -80,7 +80,7 @@ public class AdminPersonalityController {
     }
 
     /**
-     * Handles the disable flow for the API request.
+     * 禁用目标数据。
      */
     @DeleteMapping("/{id}")
     public Result<Void> disable(@PathVariable Long id) {
@@ -91,7 +91,7 @@ public class AdminPersonalityController {
     }
 
     /**
-     * Returns personality and fails when it is unavailable.
+     * 获取人格，不存在时抛出异常。
      */
     private PersonalityType requirePersonality(Long id) {
         PersonalityType personality = personalityTypeMapper.selectById(id);

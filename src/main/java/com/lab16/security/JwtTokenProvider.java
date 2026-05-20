@@ -11,7 +11,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 /**
- * Security component for jwt token handling.
+ * JWT 令牌相关的安全组件。
  */
 @Component
 public class JwtTokenProvider {
@@ -27,7 +27,7 @@ public class JwtTokenProvider {
     }
 
     /**
-     * Creates token.
+     * 创建 JWT 令牌。
      */
     public String createToken(Long userId, String username, String role) {
         Instant now = Instant.now();
@@ -42,7 +42,7 @@ public class JwtTokenProvider {
     }
 
     /**
-     * Parses token.
+     * 解析 JWT 令牌。
      */
     public LoginUser parseToken(String token) {
         Claims claims = Jwts.parser()

@@ -4,7 +4,7 @@ import java.time.LocalDateTime;
 import lombok.Data;
 
 /**
- * View object for admin report responses.
+ * 后台举报响应视图对象。
  */
 @Data
 public class AdminReportVO {

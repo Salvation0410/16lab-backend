@@ -20,7 +20,7 @@ import java.util.Map;
 import org.springframework.stereotype.Service;
 
 /**
- * Service implementation for search operations.
+ * 实现搜索相关业务逻辑的服务类。
  */
 @Service
 public class SearchServiceImpl implements SearchService {
@@ -42,7 +42,7 @@ public class SearchServiceImpl implements SearchService {
     }
 
     /**
-     * Handles the search flow.
+     * 执行搜索。
      */
     @Override
     public Map<String, Object> search(String keyword) {
@@ -61,7 +61,7 @@ public class SearchServiceImpl implements SearchService {
     }
 
     /**
-     * Converts data to post vo.
+     * 转换为帖子视图对象。
      */
     private SearchPostVO toPostVO(Post post) {
         SearchPostVO vo = new SearchPostVO();
@@ -77,7 +77,7 @@ public class SearchServiceImpl implements SearchService {
     }
 
     /**
-     * Converts data to user vo.
+     * 转换为用户视图对象。
      */
     private SearchUserVO toUserVO(User user) {
         SearchUserVO vo = new SearchUserVO();

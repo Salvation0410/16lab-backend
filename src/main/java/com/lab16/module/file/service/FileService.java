@@ -3,7 +3,7 @@ package com.lab16.module.file.service;
 import org.springframework.web.multipart.MultipartFile;
 
 /**
- * Service contract for file operations.
+ * 定义文件相关业务能力的服务接口。
  */
 public interface FileService {
 

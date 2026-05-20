@@ -31,7 +31,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * REST controller for admin post operations.
+ * 处理后台帖子相关请求的控制器。
  */
 @RestController
 @RequestMapping("/api/admin/posts")
@@ -100,7 +100,7 @@ public class AdminPostController {
     }
 
     /**
-     * Loads the detailed view of the requested resource.
+     * 查询后台帖子详情。
      */
     @GetMapping("/{id}")
     public Result<AdminPostVO> detail(@PathVariable Long id) {
@@ -120,7 +120,7 @@ public class AdminPostController {
     }
 
     /**
-     * Handles the hide flow for the API request.
+     * 隐藏目标数据。
      */
     @PutMapping("/{id}/hide")
     public Result<Void> hide(@PathVariable Long id) {
@@ -130,7 +130,7 @@ public class AdminPostController {
     }
 
     /**
-     * Handles the restore flow for the API request.
+     * 恢复目标数据。
      */
     @PutMapping("/{id}/restore")
     public Result<Void> restore(@PathVariable Long id) {
@@ -140,7 +140,7 @@ public class AdminPostController {
     }
 
     /**
-     * Deletes the requested resource for the API request.
+     * 删除后台帖子。
      */
     @DeleteMapping("/{id}")
     public Result<Void> delete(@PathVariable Long id) {
@@ -150,7 +150,7 @@ public class AdminPostController {
     }
 
     /**
-     * Returns post and fails when it is unavailable.
+     * 获取帖子，不存在时抛出异常。
      */
     private Post requirePost(Long id) {
         Post post = postMapper.selectById(id);
@@ -161,7 +161,7 @@ public class AdminPostController {
     }
 
     /**
-     * Converts data to vo for the API request.
+     * 转换为视图对象。
      */
     private AdminPostVO toVO(Post post) {
         AdminPostVO vo = new AdminPostVO();
@@ -199,21 +199,21 @@ public class AdminPostController {
     }
 
     /**
-     * Parses start for the API request.
+     * 解析开始时间。
      */
     private LocalDateTime parseStart(String date) {
         return StringUtils.hasText(date) ? LocalDate.parse(date).atStartOfDay() : null;
     }
 
     /**
-     * Parses end for the API request.
+     * 解析结束时间。
      */
     private LocalDateTime parseEnd(String date) {
         return StringUtils.hasText(date) ? LocalDate.parse(date).plusDays(1).atStartOfDay().minusNanos(1) : null;
     }
 
     /**
-     * Handles the change post status flow for the API request.
+     * 变更帖子状态。
      */
     private void changePostStatus(Post post, String newStatus) {
         String oldStatus = post.getStatus();
@@ -230,7 +230,7 @@ public class AdminPostController {
     }
 
     /**
-     * Handles the adjust published counters flow for the API request.
+     * 调整已发布统计数量。
      */
     private void adjustPublishedCounters(Post post, int delta) {
         Community community = communityMapper.selectById(post.getCommunityId());

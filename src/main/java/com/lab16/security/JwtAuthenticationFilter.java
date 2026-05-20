@@ -12,7 +12,7 @@ import org.springframework.util.StringUtils;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 /**
- * Security component for jwt authentication handling.
+ * JWT Authentication相关的安全组件。
  */
 @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {

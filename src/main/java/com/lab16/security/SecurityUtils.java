@@ -4,7 +4,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 
 /**
- * Security component for security handling.
+ * 安全相关的安全组件。
  */
 public final class SecurityUtils {
 
@@ -12,7 +12,7 @@ public final class SecurityUtils {
     }
 
     /**
-     * Returns current user id.
+     * 获取当前登录用户 ID。
      */
     public static Long getCurrentUserId() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
@@ -23,7 +23,7 @@ public final class SecurityUtils {
     }
 
     /**
-     * Returns user id and fails when it is unavailable.
+     * 获取当前登录用户 ID，不存在时抛出异常。
      */
     public static Long requireUserId() {
         Long userId = getCurrentUserId();

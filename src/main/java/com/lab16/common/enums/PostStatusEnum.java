@@ -1,7 +1,7 @@
 package com.lab16.common.enums;
 
 /**
- * Enumeration describing post status enum options.
+ * 帖子状态 Enum枚举定义。
  */
 public enum PostStatusEnum {
     PENDING,

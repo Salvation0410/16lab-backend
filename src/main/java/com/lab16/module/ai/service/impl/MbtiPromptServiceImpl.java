@@ -5,13 +5,13 @@ import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
 /**
- * Service implementation for mbti prompt operations.
+ * 实现MBTI 提示词相关业务逻辑的服务类。
  */
 @Service
 public class MbtiPromptServiceImpl implements MbtiPromptService {
 
     /**
-     * Builds prompt.
+     * 构建人格提示词。
      */
     @Override
     public String buildPrompt(String mbti) {
@@ -27,7 +27,7 @@ public class MbtiPromptServiceImpl implements MbtiPromptService {
     }
 
     /**
-     * Builds system prompt.
+     * 构建系统提示词。
      */
     @Override
     public String buildSystemPrompt(String mbti, String knowledgeContext) {

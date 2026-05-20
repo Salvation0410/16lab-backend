@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
 /**
- * REST controller for file operations.
+ * 处理文件相关请求的控制器。
  */
 @RestController
 @RequestMapping("/api/files")
@@ -25,7 +25,7 @@ public class FileController {
     }
 
     /**
-     * Handles the upload flow for the API request.
+     * 上传文件。
      */
     @PostMapping("/upload")
     public Result<Map<String, String>> upload(@RequestParam MultipartFile file, @RequestParam(defaultValue = "common") String folder) {
@@ -33,7 +33,7 @@ public class FileController {
     }
 
     /**
-     * Handles the avatar flow for the API request.
+     * 上传头像图片。
      */
     @PostMapping("/upload/avatar")
     public Result<Map<String, String>> avatar(@RequestParam MultipartFile file) {
@@ -41,7 +41,7 @@ public class FileController {
     }
 
     /**
-     * Handles the post image flow for the API request.
+     * 上传帖子图片。
      */
     @PostMapping("/upload/post-image")
     public Result<Map<String, String>> postImage(@RequestParam MultipartFile file) {

@@ -8,7 +8,7 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 
 /**
- * Service implementation for sensitive word operations.
+ * 实现敏感词相关业务逻辑的服务类。
  */
 @Service
 public class SensitiveWordServiceImpl implements SensitiveWordService {
@@ -20,7 +20,7 @@ public class SensitiveWordServiceImpl implements SensitiveWordService {
     }
 
     /**
-     * Handles the hit words flow.
+     * 识别命中的敏感词列表。
      */
     @Override
     public List<String> hitWords(String content) {

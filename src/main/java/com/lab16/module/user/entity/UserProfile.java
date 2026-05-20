@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 import lombok.Data;
 
 /**
- * Persistence entity for user profile data.
+ * 用户资料对应的持久化实体。
  */
 @Data
 @TableName("user_profile")

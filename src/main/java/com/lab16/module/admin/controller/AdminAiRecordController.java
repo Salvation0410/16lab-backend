@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * REST controller for admin ai record operations.
+ * 处理后台 AI 记录相关请求的控制器。
  */
 @RestController
 @RequestMapping("/api/admin/ai")

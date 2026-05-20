@@ -5,7 +5,7 @@ import com.lab16.module.personality.entity.PersonalityVariant;
 import org.apache.ibatis.annotations.Mapper;
 
 /**
- * MyBatis mapper for personality variant persistence operations.
+ * 负责人格变体数据访问的 Mapper 接口。
  */
 @Mapper
 public interface PersonalityVariantMapper extends BaseMapper<PersonalityVariant> {

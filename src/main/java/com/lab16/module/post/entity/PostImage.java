@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 import lombok.Data;
 
 /**
- * Persistence entity for post image data.
+ * 帖子图片对应的持久化实体。
  */
 @Data
 @TableName("post_image")

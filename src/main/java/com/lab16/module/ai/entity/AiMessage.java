@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 import lombok.Data;
 
 /**
- * Persistence entity for ai message data.
+ * AI 消息对应的持久化实体。
  */
 @Data
 @TableName("ai_message")

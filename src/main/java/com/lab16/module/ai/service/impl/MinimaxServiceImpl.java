@@ -19,7 +19,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
 /**
- * Service implementation for minimax operations.
+ * 实现Minimax相关业务逻辑的服务类。
  */
 @Service
 public class MinimaxServiceImpl implements MinimaxService {
@@ -34,7 +34,7 @@ public class MinimaxServiceImpl implements MinimaxService {
     }
 
     /**
-     * Handles the chat flow.
+     * 处理对话消息并生成回复。
      */
     @Override
     public String chat(String systemPrompt, String userContent) {
@@ -42,7 +42,7 @@ public class MinimaxServiceImpl implements MinimaxService {
     }
 
     /**
-     * Handles the chat flow.
+     * 处理对话消息并生成回复。
      */
     @Override
     public String chat(String systemPrompt, List<AiChatMessage> historyMessages, String userContent) {
@@ -90,7 +90,7 @@ public class MinimaxServiceImpl implements MinimaxService {
     }
 
     /**
-     * Handles the resolve endpoint flow.
+     * 解析服务端点地址。
      */
     private String resolveEndpoint() {
         if (StringUtils.hasText(minimaxProperties.getEndpoint())) {

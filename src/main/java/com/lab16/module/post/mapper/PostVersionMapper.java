@@ -5,7 +5,7 @@ import com.lab16.module.post.entity.PostVersion;
 import org.apache.ibatis.annotations.Mapper;
 
 /**
- * MyBatis mapper for post version persistence operations.
+ * 负责帖子版本数据访问的 Mapper 接口。
  */
 @Mapper
 public interface PostVersionMapper extends BaseMapper<PostVersion> {

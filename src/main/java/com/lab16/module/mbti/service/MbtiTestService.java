@@ -6,7 +6,7 @@ import com.lab16.module.mbti.vo.MbtiResultVO;
 import java.util.List;
 
 /**
- * Service contract for mbti test operations.
+ * 定义MBTI 测试相关业务能力的服务接口。
  */
 public interface MbtiTestService {
 

@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * REST controller for notification operations.
+ * 处理通知相关请求的控制器。
  */
 @RestController
 @RequestMapping("/api/notifications")
@@ -34,7 +34,7 @@ public class NotificationController {
     }
 
     /**
-     * Handles the unread count flow for the API request.
+     * 统计未读通知数量。
      */
     @GetMapping("/unread-count")
     public Result<Long> unreadCount() {
@@ -42,7 +42,7 @@ public class NotificationController {
     }
 
     /**
-     * Handles the mark read flow for the API request.
+     * 标记通知为已读。
      */
     @PutMapping("/{id}/read")
     public Result<Void> markRead(@PathVariable Long id) {
@@ -51,7 +51,7 @@ public class NotificationController {
     }
 
     /**
-     * Handles the mark all read flow for the API request.
+     * 标记全部通知为已读。
      */
     @PutMapping("/read-all")
     public Result<Void> markAllRead() {

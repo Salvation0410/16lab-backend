@@ -41,7 +41,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
 /**
- * Service implementation for post operations.
+ * 实现帖子相关业务逻辑的服务类。
  */
 @Service
 public class PostServiceImpl implements PostService {
@@ -84,7 +84,7 @@ public class PostServiceImpl implements PostService {
     }
 
     /**
-     * Handles the hot posts flow.
+     * 查询热门帖子列表。
      */
     @Override
     public PageResult<PostCardVO> hotPosts(Integer page, Integer size) {
@@ -96,7 +96,7 @@ public class PostServiceImpl implements PostService {
     }
 
     /**
-     * Handles the following posts flow.
+     * 查询关注用户的帖子列表。
      */
     @Override
     public PageResult<PostCardVO> followingPosts(Long userId, Integer page, Integer size) {
@@ -115,7 +115,7 @@ public class PostServiceImpl implements PostService {
     }
 
     /**
-     * Handles the tag posts flow.
+     * 查询标签帖子列表。
      */
     @Override
     public PageResult<PostCardVO> tagPosts(String tagName, Integer page, Integer size) {
@@ -141,7 +141,7 @@ public class PostServiceImpl implements PostService {
     }
 
     /**
-     * Handles the community posts flow.
+     * 查询社区帖子列表。
      */
     @Override
     public PageResult<PostCardVO> communityPosts(Long communityId, String sort, Integer page, Integer size) {
@@ -158,7 +158,7 @@ public class PostServiceImpl implements PostService {
     }
 
     /**
-     * Loads the detailed view of the requested resource.
+     * 查询帖子详情。
      */
     @Override
     public PostDetailVO detail(Long id, Long currentUserId) {
@@ -189,7 +189,7 @@ public class PostServiceImpl implements PostService {
     }
 
     /**
-     * Creates the requested resource.
+     * 创建帖子。
      */
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -215,7 +215,7 @@ public class PostServiceImpl implements PostService {
     }
 
     /**
-     * Updates the requested resource.
+     * 更新帖子。
      */
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -232,7 +232,7 @@ public class PostServiceImpl implements PostService {
     }
 
     /**
-     * Increases view.
+     * 增加帖子浏览次数。
      */
     @Override
     public void increaseView(Long id) {
@@ -245,7 +245,7 @@ public class PostServiceImpl implements PostService {
     }
 
     /**
-     * Deletes the requested resource.
+     * 删除帖子。
      */
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -258,7 +258,7 @@ public class PostServiceImpl implements PostService {
     }
 
     /**
-     * Creates version.
+     * 创建帖子版本记录。
      */
     private PostVersion createVersion(Long postId, Long userId, Long communityId, Integer versionNo, String type, String title, String content) {
         PostVersion version = new PostVersion();
@@ -275,7 +275,7 @@ public class PostServiceImpl implements PostService {
     }
 
     /**
-     * Persists images.
+     * 保存图片列表。
      */
     private void saveImages(Long versionId, List<String> imageUrls) {
         if (imageUrls == null) {
@@ -291,7 +291,7 @@ public class PostServiceImpl implements PostService {
     }
 
     /**
-     * Persists version tags.
+     * 保存版本标签关联。
      */
     private void saveVersionTags(Long versionId, List<String> tagNames) {
         if (tagNames == null) {
@@ -315,7 +315,7 @@ public class PostServiceImpl implements PostService {
     }
 
     /**
-     * Handles the find or create tag flow.
+     * 查找或创建标签。
      */
     private Long findOrCreateTag(String tagName) {
         Tag tag = tagMapper.selectOne(new LambdaQueryWrapper<Tag>().eq(Tag::getName, tagName).last("limit 1"));
@@ -335,7 +335,7 @@ public class PostServiceImpl implements PostService {
     }
 
     /**
-     * Lists current tag names.
+     * 查询当前版本的标签名称列表。
      */
     private List<String> listCurrentTagNames(Long postId) {
         return listCurrentTags(postId)
@@ -358,7 +358,7 @@ public class PostServiceImpl implements PostService {
     }
 
     /**
-     * Lists current tags.
+     * 查询Current Tags列表。
      */
     private List<Tag> listCurrentTags(Long postId) {
         return postTagMapper.selectList(new LambdaQueryWrapper<PostTag>().eq(PostTag::getPostId, postId))
@@ -404,7 +404,7 @@ public class PostServiceImpl implements PostService {
     }
 
     /**
-     * Converts data to card.
+     * 转换为卡片视图对象。
      */
     private PostCardVO toCard(Post post) {
         PostCardVO vo = new PostCardVO();
@@ -413,7 +413,7 @@ public class PostServiceImpl implements PostService {
     }
 
     /**
-     * Fills card.
+     * 填充卡片展示信息。
      */
     private void fillCard(PostCardVO vo, Post post) {
         vo.setId(post.getId());
@@ -429,7 +429,7 @@ public class PostServiceImpl implements PostService {
     }
 
     /**
-     * Handles the change post status flow.
+     * 变更帖子状态。
      */
     private void changePostStatus(Post post, String newStatus) {
         String oldStatus = post.getStatus();
@@ -446,7 +446,7 @@ public class PostServiceImpl implements PostService {
     }
 
     /**
-     * Handles the adjust published counters flow.
+     * 调整已发布统计数量。
      */
     private void adjustPublishedCounters(Post post, int delta) {
         Community community = communityMapper.selectById(post.getCommunityId());

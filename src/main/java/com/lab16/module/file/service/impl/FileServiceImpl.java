@@ -15,7 +15,7 @@ import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
 
 /**
- * Service implementation for file operations.
+ * 实现文件相关业务逻辑的服务类。
  */
 @Service
 public class FileServiceImpl implements FileService {
@@ -29,7 +29,7 @@ public class FileServiceImpl implements FileService {
     }
 
     /**
-     * Handles the upload flow.
+     * 上传文件。
      */
     @Override
     public String upload(MultipartFile file, String folder) {
@@ -56,7 +56,7 @@ public class FileServiceImpl implements FileService {
     }
 
     /**
-     * Validates image.
+     * 校验图片是否合法。
      */
     private void validateImage(MultipartFile file) {
         if (file == null || file.isEmpty()) {
@@ -76,7 +76,7 @@ public class FileServiceImpl implements FileService {
     }
 
     /**
-     * Builds object name.
+     * 构建对象存储文件名。
      */
     private String buildObjectName(MultipartFile file, String folder) {
         String safeFolder = sanitizeFolder(folder);
@@ -92,7 +92,7 @@ public class FileServiceImpl implements FileService {
     }
 
     /**
-     * Handles the sanitize folder flow.
+     * 清理目录名称。
      */
     private String sanitizeFolder(String folder) {
         if (!StringUtils.hasText(folder)) {
@@ -110,7 +110,7 @@ public class FileServiceImpl implements FileService {
     }
 
     /**
-     * Returns extension.
+     * 获取Extension。
      */
     private String getExtension(String originalFilename, String contentType) {
         if (StringUtils.hasText(originalFilename) && originalFilename.contains(".")) {
@@ -128,7 +128,7 @@ public class FileServiceImpl implements FileService {
     }
 
     /**
-     * Handles the normalize endpoint flow.
+     * 规范化服务端点地址。
      */
     private String normalizeEndpoint(String endpoint) {
         if (!StringUtils.hasText(endpoint)) {
@@ -138,7 +138,7 @@ public class FileServiceImpl implements FileService {
     }
 
     /**
-     * Builds public url.
+     * 构建公开访问地址。
      */
     private String buildPublicUrl(String objectName) {
         if (!StringUtils.hasText(ossProperties.getPublicBaseUrl())) {

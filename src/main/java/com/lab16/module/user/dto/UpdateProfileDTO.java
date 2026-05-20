@@ -4,7 +4,7 @@ import jakarta.validation.constraints.Size;
 import lombok.Data;
 
 /**
- * Data transfer object for update profile requests.
+ * 更新资料请求参数对象。
  */
 @Data
 public class UpdateProfileDTO {

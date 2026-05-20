@@ -38,7 +38,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
 /**
- * Service implementation for auth operations.
+ * 实现认证相关业务逻辑的服务类。
  */
 @Service
 public class AuthServiceImpl implements AuthService {
@@ -74,7 +74,7 @@ public class AuthServiceImpl implements AuthService {
     }
 
     /**
-     * Creates the login captcha payload.
+     * 生成登录图形验证码。
      */
     @Override
     public CaptchaVO captcha() {
@@ -85,7 +85,7 @@ public class AuthServiceImpl implements AuthService {
     }
 
     /**
-     * Sends email code.
+     * 发送邮箱验证码。
      */
     @Override
     public void sendEmailCode(SendEmailCodeDTO dto) {
@@ -112,7 +112,7 @@ public class AuthServiceImpl implements AuthService {
     }
 
     /**
-     * Registers by email.
+     * 通过邮箱完成注册。
      */
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -146,7 +146,7 @@ public class AuthServiceImpl implements AuthService {
     }
 
     /**
-     * Authenticates a user with password credentials.
+     * 使用账号密码登录。
      */
     @Override
     public LoginVO passwordLogin(PasswordLoginDTO dto) {
@@ -166,7 +166,7 @@ public class AuthServiceImpl implements AuthService {
     }
 
     /**
-     * Authenticates a user with an email code.
+     * 使用邮箱验证码登录。
      */
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -197,7 +197,7 @@ public class AuthServiceImpl implements AuthService {
     }
 
     /**
-     * Handles the set password flow.
+     * 设置登录密码。
      */
     @Override
     public void setPassword(SetPasswordDTO dto, Long userId) {
@@ -210,7 +210,7 @@ public class AuthServiceImpl implements AuthService {
     }
 
     /**
-     * Returns the current authenticated user context.
+     * 获取当前登录用户信息。
      */
     @Override
     public LoginVO me(Long userId) {
@@ -222,7 +222,7 @@ public class AuthServiceImpl implements AuthService {
     }
 
     /**
-     * Builds login.
+     * 构建登录响应。
      */
     private LoginVO buildLogin(User user) {
         if (!"NORMAL".equals(user.getStatus())) {
@@ -236,7 +236,7 @@ public class AuthServiceImpl implements AuthService {
     }
 
     /**
-     * Validates email code.
+     * 校验邮箱验证码是否有效。
      */
     private void assertEmailCode(String scene, String email, String code) {
         String key = emailCodeKey(scene, email);
@@ -249,14 +249,14 @@ public class AuthServiceImpl implements AuthService {
     }
 
     /**
-     * Handles the email code key flow.
+     * 生成邮箱验证码缓存键。
      */
     private String emailCodeKey(String scene, String email) {
         return EMAIL_CODE_PREFIX + scene + ":" + email;
     }
 
     /**
-     * Generates random numeric code.
+     * 生成随机数字验证码。
      */
     private String randomNumericCode(int length) {
         StringBuilder builder = new StringBuilder(length);
@@ -267,7 +267,7 @@ public class AuthServiceImpl implements AuthService {
     }
 
     /**
-     * Sends email.
+     * 发送验证码邮件。
      */
     private void sendEmail(String to, String code, String scene) {
         try {
@@ -293,7 +293,7 @@ public class AuthServiceImpl implements AuthService {
     }
 
     /**
-     * Handles the scene label flow.
+     * 获取业务场景标签。
      */
     private String sceneLabel(String scene) {
         return switch (scene) {
@@ -304,7 +304,7 @@ public class AuthServiceImpl implements AuthService {
     }
 
     /**
-     * Generates captcha image.
+     * 生成验证码图片。
      */
     private String generateCaptchaImage(String code) {
         int width = 120;

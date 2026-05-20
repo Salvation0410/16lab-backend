@@ -5,7 +5,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 /**
- * View object for toggle result responses.
+ * 切换结果响应视图对象。
  */
 @Data
 @NoArgsConstructor

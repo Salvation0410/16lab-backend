@@ -18,7 +18,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Service implementation for comment operations.
+ * 实现评论相关业务逻辑的服务类。
  */
 @Service
 public class CommentServiceImpl implements CommentService {
@@ -40,7 +40,7 @@ public class CommentServiceImpl implements CommentService {
     }
 
     /**
-     * Handles the list flow.
+     * 查询评论列表。
      */
     @Override
     public PageResult<CommentVO> list(Long postId, Integer page, Integer size) {
@@ -53,7 +53,7 @@ public class CommentServiceImpl implements CommentService {
     }
 
     /**
-     * Creates the requested resource.
+     * 创建评论。
      */
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -78,7 +78,7 @@ public class CommentServiceImpl implements CommentService {
     }
 
     /**
-     * Creates a reply for the target resource.
+     * 回复评论。
      */
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -104,7 +104,7 @@ public class CommentServiceImpl implements CommentService {
     }
 
     /**
-     * Deletes the requested resource.
+     * 删除评论。
      */
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -133,7 +133,7 @@ public class CommentServiceImpl implements CommentService {
     }
 
     /**
-     * Validates content.
+     * 校验内容是否合法。
      */
     private void validateContent(String content) {
         List<String> hitWords = sensitiveWordService.hitWords(content);
@@ -143,7 +143,7 @@ public class CommentServiceImpl implements CommentService {
     }
 
     /**
-     * Converts data to vo.
+     * 转换为视图对象。
      */
     private CommentVO toVO(Comment comment) {
         CommentVO vo = new CommentVO();
@@ -161,7 +161,7 @@ public class CommentServiceImpl implements CommentService {
     }
 
     /**
-     * Converts data to vo with replies.
+     * 转换为包含回复的评论视图对象。
      */
     private CommentVO toVOWithReplies(Comment comment) {
         CommentVO vo = toVO(comment);
@@ -179,7 +179,7 @@ public class CommentServiceImpl implements CommentService {
     }
 
     /**
-     * Increments post comment count.
+     * 更新帖子评论数量。
      */
     private void incrementPostCommentCount(Long postId, int delta) {
         Post post = postMapper.selectById(postId);
@@ -190,7 +190,7 @@ public class CommentServiceImpl implements CommentService {
     }
 
     /**
-     * Handles the notify if not self flow.
+     * 在非本人操作时发送通知。
      */
     private void notifyIfNotSelf(Long receiverId, Long actorId, String type, String title, String content, String targetType, Long targetId) {
         if (receiverId != null && !receiverId.equals(actorId)) {
@@ -199,7 +199,7 @@ public class CommentServiceImpl implements CommentService {
     }
 
     /**
-     * Returns a safe title value.
+     * 返回安全可展示的标题。
      */
     private String safeTitle(String title) {
         if (title == null || title.isBlank()) {

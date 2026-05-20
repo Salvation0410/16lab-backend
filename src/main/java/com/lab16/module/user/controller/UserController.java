@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * REST controller for user operations.
+ * 处理用户相关请求的控制器。
  */
 @RestController
 @RequestMapping("/api")
@@ -33,7 +33,7 @@ public class UserController {
     }
 
     /**
-     * Handles the home flow for the API request.
+     * 获取用户主页信息。
      */
     @GetMapping("/users/{id}")
     public Result<UserHomeVO> home(@PathVariable Long id) {
@@ -41,7 +41,7 @@ public class UserController {
     }
 
     /**
-     * Handles the mbti history flow for the API request.
+     * 获取 MBTI 历史记录。
      */
     @GetMapping("/users/{id}/mbti-history")
     public Result<List<MbtiHistoryVO>> mbtiHistory(@PathVariable Long id) {
@@ -65,7 +65,7 @@ public class UserController {
     }
 
     /**
-     * Updates profile for the API request.
+     * 更新用户资料。
      */
     @PutMapping("/profile")
     public Result<Void> updateProfile(@Valid @RequestBody UpdateProfileDTO dto) {
@@ -74,7 +74,7 @@ public class UserController {
     }
 
     /**
-     * Updates mbti for the API request.
+     * 更新用户 MBTI 信息。
      */
     @PutMapping("/profile/mbti")
     public Result<Void> updateMbti(@Valid @RequestBody UpdateMbtiDTO dto) {

@@ -5,7 +5,7 @@ import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 
 /**
- * Data transfer object for email register requests.
+ * 邮箱 Register请求参数对象。
  */
 @Data
 public class EmailRegisterDTO {

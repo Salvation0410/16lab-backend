@@ -7,7 +7,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 /**
- * Standard result wrapper used by the backend.
+ * 后端统一分页响应对象。
  */
 @Data
 @NoArgsConstructor

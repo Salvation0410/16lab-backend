@@ -4,7 +4,7 @@ import com.lab16.module.ai.vo.AiChatMessage;
 import java.util.List;
 
 /**
- * Service contract for minimax operations.
+ * 定义Minimax相关业务能力的服务接口。
  */
 public interface MinimaxService {
 

@@ -4,7 +4,7 @@ import com.lab16.common.result.PageResult;
 import com.lab16.module.interaction.vo.NotificationVO;
 
 /**
- * Service contract for notification operations.
+ * 定义通知相关业务能力的服务接口。
  */
 public interface NotificationService {
 

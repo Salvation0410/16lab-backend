@@ -11,7 +11,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
 /**
- * Service implementation for mbti knowledge operations.
+ * 实现MBTI 知识相关业务逻辑的服务类。
  */
 @Service
 public class MbtiKnowledgeServiceImpl implements MbtiKnowledgeService {
@@ -25,7 +25,7 @@ public class MbtiKnowledgeServiceImpl implements MbtiKnowledgeService {
     }
 
     /**
-     * Builds knowledge context.
+     * 构建知识上下文。
      */
     @Override
     public String buildKnowledgeContext(String mbti) {
@@ -67,14 +67,14 @@ public class MbtiKnowledgeServiceImpl implements MbtiKnowledgeService {
     }
 
     /**
-     * Handles the normalize type flow.
+     * 规范化人格类型编码。
      */
     private String normalizeType(String mbti) {
         return mbti.toUpperCase().replace("-A", "").replace("-T", "");
     }
 
     /**
-     * Handles the append line flow.
+     * 追加一行文本。
      */
     private void appendLine(StringBuilder builder, String label, String value) {
         if (StringUtils.hasText(value)) {
@@ -83,7 +83,7 @@ public class MbtiKnowledgeServiceImpl implements MbtiKnowledgeService {
     }
 
     /**
-     * Handles the null to empty flow.
+     * 将空值转换为空字符串。
      */
     private String nullToEmpty(String value) {
         return value == null ? "" : value;

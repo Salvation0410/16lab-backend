@@ -4,7 +4,7 @@ import jakarta.validation.constraints.Size;
 import lombok.Data;
 
 /**
- * Data transfer object for create ai conversation requests.
+ * 创建 AI 会话请求参数对象。
  */
 @Data
 public class CreateAiConversationDTO {

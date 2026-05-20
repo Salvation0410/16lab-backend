@@ -5,7 +5,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
 /**
- * Spring configuration for minimax support.
+ * Minimax相关配置类。
  */
 @Data
 @Component

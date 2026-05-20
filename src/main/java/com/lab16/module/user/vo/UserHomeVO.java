@@ -3,7 +3,7 @@ package com.lab16.module.user.vo;
 import lombok.Data;
 
 /**
- * View object for user home responses.
+ * 用户主页响应视图对象。
  */
 @Data
 public class UserHomeVO {

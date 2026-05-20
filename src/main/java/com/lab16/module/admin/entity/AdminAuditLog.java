@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 import lombok.Data;
 
 /**
- * Persistence entity for admin audit log data.
+ * 后台审核 Log对应的持久化实体。
  */
 @Data
 @TableName("admin_audit_log")

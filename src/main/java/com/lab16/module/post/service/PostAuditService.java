@@ -5,7 +5,7 @@ import com.lab16.module.post.dto.AuditRejectDTO;
 import com.lab16.module.post.entity.PostVersion;
 
 /**
- * Service contract for post audit operations.
+ * 定义帖子审核相关业务能力的服务接口。
  */
 public interface PostAuditService {
 

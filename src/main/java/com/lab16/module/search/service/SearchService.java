@@ -3,7 +3,7 @@ package com.lab16.module.search.service;
 import java.util.Map;
 
 /**
- * Service contract for search operations.
+ * 定义搜索相关业务能力的服务接口。
  */
 public interface SearchService {
 

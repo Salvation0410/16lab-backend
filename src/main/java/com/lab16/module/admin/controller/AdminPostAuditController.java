@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * REST controller for admin post audit operations.
+ * 处理后台帖子审核相关请求的控制器。
  */
 @RestController
 @RequestMapping("/api/admin/post-versions")
@@ -29,7 +29,7 @@ public class AdminPostAuditController {
     }
 
     /**
-     * Handles the pending flow for the API request.
+     * 查询待审核列表。
      */
     @GetMapping("/pending")
     public Result<PageResult<PostVersion>> pending(@RequestParam(defaultValue = "1") Integer page, @RequestParam(defaultValue = "10") Integer size) {
@@ -37,7 +37,7 @@ public class AdminPostAuditController {
     }
 
     /**
-     * Handles the approve flow for the API request.
+     * 执行审核通过操作。
      */
     @PutMapping("/{id}/approve")
     public Result<Void> approve(@PathVariable Long id) {
@@ -46,7 +46,7 @@ public class AdminPostAuditController {
     }
 
     /**
-     * Handles the reject flow for the API request.
+     * 执行驳回操作。
      */
     @PutMapping("/{id}/reject")
     public Result<Void> reject(@PathVariable Long id, @Valid @RequestBody AuditRejectDTO dto) {

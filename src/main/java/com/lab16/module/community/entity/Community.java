@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 import lombok.Data;
 
 /**
- * Persistence entity for community data.
+ * 社区对应的持久化实体。
  */
 @Data
 @TableName("community")

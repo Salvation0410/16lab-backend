@@ -7,7 +7,7 @@ import java.util.List;
 import lombok.Data;
 
 /**
- * Data transfer object for submit mbti test requests.
+ * 提交 MBTI 测试请求参数对象。
  */
 @Data
 public class SubmitMbtiTestDTO {

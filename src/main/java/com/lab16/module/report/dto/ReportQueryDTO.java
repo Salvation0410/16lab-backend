@@ -3,7 +3,7 @@ package com.lab16.module.report.dto;
 import lombok.Data;
 
 /**
- * Data transfer object for report query requests.
+ * 举报 Query请求参数对象。
  */
 @Data
 public class ReportQueryDTO {

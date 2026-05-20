@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 import lombok.Data;
 
 /**
- * Persistence entity for personality variant data.
+ * 人格变体对应的持久化实体。
  */
 @Data
 @TableName("personality_variant")

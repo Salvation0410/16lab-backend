@@ -5,7 +5,7 @@ import jakarta.validation.constraints.Size;
 import lombok.Data;
 
 /**
- * Data transfer object for audit reject requests.
+ * 审核 Reject请求参数对象。
  */
 @Data
 public class AuditRejectDTO {

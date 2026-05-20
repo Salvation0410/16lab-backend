@@ -5,7 +5,7 @@ import com.lab16.module.post.entity.Post;
 import org.apache.ibatis.annotations.Mapper;
 
 /**
- * MyBatis mapper for post persistence operations.
+ * 负责帖子数据访问的 Mapper 接口。
  */
 @Mapper
 public interface PostMapper extends BaseMapper<Post> {

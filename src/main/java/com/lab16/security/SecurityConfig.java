@@ -12,7 +12,7 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 /**
- * Security component for security handling.
+ * 安全相关的安全组件。
  */
 @Configuration
 public class SecurityConfig {
@@ -41,7 +41,7 @@ public class SecurityConfig {
     }
 
     /**
-     * Handles the password encoder flow.
+     * 创建密码编码器。
      */
     @Bean
     public PasswordEncoder passwordEncoder() {

@@ -5,7 +5,7 @@ import com.lab16.module.user.entity.UserMbtiHistory;
 import org.apache.ibatis.annotations.Mapper;
 
 /**
- * MyBatis mapper for user mbti history persistence operations.
+ * 负责用户 MBTI 历史数据访问的 Mapper 接口。
  */
 @Mapper
 public interface UserMbtiHistoryMapper extends BaseMapper<UserMbtiHistory> {

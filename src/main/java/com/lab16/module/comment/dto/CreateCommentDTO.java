@@ -5,7 +5,7 @@ import jakarta.validation.constraints.Size;
 import lombok.Data;
 
 /**
- * Data transfer object for create comment requests.
+ * 创建评论请求参数对象。
  */
 @Data
 public class CreateCommentDTO {

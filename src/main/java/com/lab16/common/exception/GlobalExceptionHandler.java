@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 /**
- * Common exception type used by the backend.
+ * 统一处理后端抛出的全局异常。
  */
 @RestControllerAdvice
 public class GlobalExceptionHandler {

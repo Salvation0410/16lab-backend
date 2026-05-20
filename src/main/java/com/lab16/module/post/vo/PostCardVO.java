@@ -4,7 +4,7 @@ import java.time.LocalDateTime;
 import lombok.Data;
 
 /**
- * View object for post card responses.
+ * 帖子卡片响应视图对象。
  */
 @Data
 public class PostCardVO {

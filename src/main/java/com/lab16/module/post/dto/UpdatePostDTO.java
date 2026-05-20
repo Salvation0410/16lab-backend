@@ -6,7 +6,7 @@ import java.util.List;
 import lombok.Data;
 
 /**
- * Data transfer object for update post requests.
+ * 更新帖子请求参数对象。
  */
 @Data
 public class UpdatePostDTO {

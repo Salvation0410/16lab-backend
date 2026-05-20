@@ -5,7 +5,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 /**
- * View object for post submit responses.
+ * 帖子提交响应视图对象。
  */
 @Data
 @NoArgsConstructor

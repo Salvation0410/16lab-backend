@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * REST controller for personality operations.
+ * 处理人格相关请求的控制器。
  */
 @RestController
 @RequestMapping("/api/personalities")
@@ -25,7 +25,7 @@ public class PersonalityController {
     }
 
     /**
-     * Handles the list flow for the API request.
+     * 查询人格列表。
      */
     @GetMapping
     public Result<List<PersonalityCardVO>> list() {
@@ -33,7 +33,7 @@ public class PersonalityController {
     }
 
     /**
-     * Loads the detailed view of the requested resource.
+     * 查询人格详情。
      */
     @GetMapping("/{code}")
     public Result<PersonalityDetailVO> detail(@PathVariable String code) {
@@ -41,7 +41,7 @@ public class PersonalityController {
     }
 
     /**
-     * Handles the variants flow for the API request.
+     * 处理variants逻辑。
      */
     @GetMapping("/{code}/variants")
     public Result<List<PersonalityVariantVO>> variants(@PathVariable String code) {
@@ -49,7 +49,7 @@ public class PersonalityController {
     }
 
     /**
-     * Handles the variant flow for the API request.
+     * 处理变体逻辑。
      */
     @GetMapping("/{code}/{variant}")
     public Result<PersonalityVariantVO> variant(@PathVariable String code, @PathVariable String variant) {
